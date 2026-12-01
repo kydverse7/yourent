@@ -71,7 +71,7 @@ const page: PageContent = {
         },
         {
           type: 'p',
-          text: "Our article on [renting in Morocco with a foreign licence, in French](https://www.yourent.ma/blog/louer-voiture-maroc-permis-etranger), cites the law and its sources. All the agency's rules are also on the [car rental requirements](route:conditions) page.",
+          text: "Our article on [renting a car in Morocco with a foreign driving licence](/blog/car-rental-morocco-foreign-driving-licence) cites the law and its sources. All the agency's rules are also on the [car rental requirements](route:conditions) page.",
         },
       ],
     },

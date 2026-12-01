@@ -1,3 +1,4 @@
+import { findBlogKey, getBlogArticlePaths, getBlogIndexPaths } from '@/lib/seo/blogRoutes';
 import { getRoutePaths, SEO_ROUTE_KEYS } from '@/lib/seo/routes';
 import type { Locale } from './translations';
 
@@ -43,9 +44,12 @@ export function alternatePathname(pathname: string, target: Locale): string {
     }
   }
 
-  /* Le blog n'existe qu'en français : dans une autre langue, on renvoie vers l'accueil. */
+  /* Blog : la version publiée dans la langue visée (src/lib/seo/blogRoutes.ts), sinon l'accueil de cette langue. */
   if (path === '/blog' || path.startsWith('/blog/')) {
-    return target === locale ? localePath(target, path) : localePath(target, '/');
+    if (target === locale) return localePath(target, path);
+    if (path === '/blog') return localePath(target, getBlogIndexPaths()[target] ?? '/');
+    const key = findBlogKey(locale, path.slice('/blog/'.length));
+    return localePath(target, (key && getBlogArticlePaths(key)[target]) || '/');
   }
   return localePath(target, path);
 }

@@ -3,6 +3,7 @@ import { Facebook, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import Link from '@/lib/i18n/LocaleLink';
 import { localePath } from '@/lib/i18n/routing';
 import { t as tr, type Locale } from '@/lib/i18n/translations';
+import { blogHasLocale } from '@/lib/seo/blogRoutes';
 import { getRoutePath, type SeoRouteKey } from '@/lib/seo/routes';
 import { BUSINESS } from '@/lib/site';
 import { formatBusinessHours } from '../landing/constants';
@@ -63,8 +64,8 @@ function navItems(locale: Locale): MenuItem[] {
     { href: getRoutePath('aeroport', locale) ?? '', label: t('nav.aeroport') },
     { href: getRoutePath('tarifs', locale) ?? '', label: t('nav.tarifs') },
     { href: '/#process', label: t('nav.process'), anchor: true },
-    /* Le blog n'existe qu'en français : depuis l'anglais et l'arabe, le lien l'annonce et ne prend pas de préfixe de langue. */
-    { href: '/blog', label: t('nav.blog'), foreign: locale === 'fr' ? undefined : 'fr' },
+    /* Langue sans article publié : le lien mène au blog français, l'annonce et ne prend pas de préfixe de langue. */
+    { href: '/blog', label: t('nav.blog'), foreign: blogHasLocale(locale) ? undefined : 'fr' },
     { href: '/#faq', label: t('nav.faq'), anchor: true, wide: true },
     { href: '/#contact', label: t('nav.contact'), anchor: true },
   ];
@@ -168,7 +169,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       title: t('footer.heading.info'),
       links: [
         ...footerLinks(FOOTER_INFO_KEYS),
-        ...(locale === 'fr' ? [{ href: '/blog', label: t('footer.link.blog') }] : []),
+        ...(blogHasLocale(locale) ? [{ href: '/blog', label: t('footer.link.blog') }] : []),
       ],
     },
   ];

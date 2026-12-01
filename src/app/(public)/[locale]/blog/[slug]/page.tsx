@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { ARTICLES, findArticle } from '@/content/blog';
+import { articleVersions, findLocalizedArticle, getArticlePaths, listArticles } from '@/content/blog';
 import { loadPageContent } from '@/content/pages';
 import Link from '@/lib/i18n/LocaleLink';
+import { isLocale, LOCALES, localePath } from '@/lib/i18n/routing';
 import { getFleetModels, getFleetStats } from '@/lib/seo/fleet';
-import { t as tr } from '@/lib/i18n/translations';
+import { t as tr, type Locale } from '@/lib/i18n/translations';
 import { BUSINESS_ID, breadcrumbNode, businessNode, faqNode, jsonLdString, WEBSITE_ID, websiteNode } from '@/lib/seo/jsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
 import { getRoutePath, type SeoRouteKey } from '@/lib/seo/routes';
@@ -29,40 +30,47 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 export const revalidate = 3600;
 export const dynamicParams = false;
 
+/** Les articles publiés de chaque langue : le français en entier, les traductions hors brouillon. */
 export function generateStaticParams() {
-  return ARTICLES.map((article) => ({ locale: 'fr', slug: article.slug }));
+  return LOCALES.flatMap((locale) => listArticles(locale).map((article) => ({ locale, slug: article.slug })));
 }
 
 /* ── Bloc « Pages utiles » : 2 ou 3 pages commerciales et le guide pilier ── */
 
-const PILLAR_SLUG = 'louer-voiture-casablanca-guide';
-const PILLAR_LABEL = 'Le guide complet pour louer une voiture à Casablanca';
+/** Slug français du guide pilier ; le lien n'apparaît que dans les langues où il est publié. */
+const PILLAR_KEY = 'louer-voiture-casablanca-guide';
+const PILLAR_LABEL: Record<Locale, string> = {
+  fr: 'Le guide complet pour louer une voiture à Casablanca',
+  en: 'The complete guide to renting a car in Casablanca',
+  ar: 'الدليل الكامل لكراء سيارة في الدار البيضاء',
+};
+const USEFUL_TITLE: Record<Locale, string> = { fr: 'Pages utiles', en: 'Useful pages', ar: 'صفحات مفيدة' };
 /** Pages d'information : elles restent dans « À voir aussi », en bas de l'article. */
 const INFO_PAGES = new Set<SeoRouteKey>(['tarifs', 'conditions', 'faq', 'a-propos', 'contact', 'agence-vs-international']);
 /** Pages commerciales proposées quand l'article en cite moins de deux. */
 const FALLBACK_PAGES: SeoRouteKey[] = ['aeroport', 'luxe'];
 
-/** Les pages commerciales citées par l'article (trois au plus), complétées si besoin. */
-function pickUsefulPages(related: SeoRouteKey[]): SeoRouteKey[] {
-  const keys = related.filter((key) => !INFO_PAGES.has(key) && getRoutePath(key, 'fr')).slice(0, 3);
+/** Les pages commerciales citées par l'article (trois au plus) et publiées dans sa langue, complétées si besoin. */
+function pickUsefulPages(related: SeoRouteKey[], locale: Locale): SeoRouteKey[] {
+  const keys = related.filter((key) => !INFO_PAGES.has(key) && getRoutePath(key, locale)).slice(0, 3);
   for (const key of FALLBACK_PAGES) {
     if (keys.length < 2 && !keys.includes(key)) keys.push(key);
   }
   return keys;
 }
 
-/** Libellé court de chaque page (celui du fil d'Ariane) ; une page sans contenu est écartée. */
-async function withLabels(keys: SeoRouteKey[]): Promise<{ key: SeoRouteKey; label: string }[]> {
+/** Libellé court de chaque page (celui du fil d'Ariane) ; une page sans contenu dans la langue est écartée. */
+async function withLabels(keys: SeoRouteKey[], locale: Locale): Promise<{ key: SeoRouteKey; label: string }[]> {
   const items = await Promise.all(
     keys.map(async (key) => {
-      const content = (await loadPageContent(key))?.fr;
+      const content = (await loadPageContent(key))?.[locale];
       return content ? { key, label: content.breadcrumb } : null;
     }),
   );
   return items.filter((item): item is { key: SeoRouteKey; label: string } => item !== null);
 }
 
-async function getTokens(): Promise<TextTokens> {
+async function getTokens(locale: Locale): Promise<TextTokens> {
   const [models, stats] = await Promise.all([getFleetModels(), getFleetStats()]);
   return {
     minPrice: stats.minPrice,
@@ -71,17 +79,23 @@ async function getTokens(): Promise<TextTokens> {
     vehicleCount: stats.vehicleCount,
     modelCount: stats.modelCount,
     prices: Object.fromEntries(models.map((model) => [model.slug, model.minTarif])),
+    locale,
   };
+}
+
+function resolveArticle(locale: string, slug: string) {
+  return isLocale(locale) ? findLocalizedArticle(locale, slug) : undefined;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { locale, slug } = await params;
-  const article = locale === 'fr' ? findArticle(slug) : undefined;
+  const article = resolveArticle(locale, slug);
   if (!article) return {};
-  const tokens = await getTokens();
+  const tokens = await getTokens(article.locale);
+  // hreflang réciproque entre les seules versions publiées, x-default vers le français.
   return buildMetadata({
-    locale: 'fr',
-    paths: { fr: `/blog/${article.slug}` },
+    locale: article.locale,
+    paths: getArticlePaths(article.key),
     title: resolveTokens(article.metaTitle, tokens),
     description: resolveTokens(article.metaDescription, tokens),
     type: 'article',
@@ -89,51 +103,56 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ArticlePage({ params }: Props) {
-  const { locale, slug } = await params;
-  const article = locale === 'fr' ? findArticle(slug) : undefined;
+  const { locale: rawLocale, slug } = await params;
+  const article = resolveArticle(rawLocale, slug);
   if (!article) notFound();
 
-  const labels = SEO_LABELS.fr;
+  const { locale } = article;
+  const labels = SEO_LABELS[locale];
+  const t = (key: string) => tr(locale, key);
   const path = `/blog/${article.slug}`;
-  const usefulKeys = pickUsefulPages(article.related);
+  const url = absoluteUrl(localePath(locale, path));
+  const pillar = articleVersions(PILLAR_KEY)[locale];
+  const usefulKeys = pickUsefulPages(article.related, locale);
   const [tokens, stats, useful, related] = await Promise.all([
-    getTokens(),
+    getTokens(locale),
     getFleetStats(),
-    withLabels(usefulKeys),
+    withLabels(usefulKeys, locale),
     // « À voir aussi » : le reste des pages liées, sans répéter les pages utiles.
-    withLabels(article.related.filter((key) => !usefulKeys.includes(key))),
+    withLabels(
+      article.related.filter((key) => !usefulKeys.includes(key)),
+      locale,
+    ),
   ]);
   const usefulLinks = [
     ...useful.flatMap(({ key, label }) => {
-      const href = getRoutePath(key, 'fr');
+      const href = getRoutePath(key, locale);
       return href ? [{ href, label }] : [];
     }),
-    ...(useful.length < 3 ? [{ href: '/catalogue', label: tr('fr', 'footer.link.catalogue') }] : []),
-    ...(article.slug !== PILLAR_SLUG && findArticle(PILLAR_SLUG)
-      ? [{ href: `/blog/${PILLAR_SLUG}`, label: PILLAR_LABEL }]
-      : []),
+    ...(useful.length < 3 ? [{ href: '/catalogue', label: t('footer.link.catalogue') }] : []),
+    ...(pillar && article.key !== PILLAR_KEY ? [{ href: `/blog/${pillar.slug}`, label: PILLAR_LABEL[locale] }] : []),
   ];
 
   const faq = article.faq.map((item) => ({ q: plainText(item.q, tokens), a: plainText(item.a, tokens) }));
   const jsonLd = jsonLdString([
-    websiteNode('fr'),
-    businessNode('fr', stats),
+    websiteNode(locale),
+    businessNode(locale, stats),
     {
       '@type': 'Article',
-      '@id': `${absoluteUrl(path)}#article`,
+      '@id': `${url}#article`,
       headline: plainText(article.h1, tokens),
       description: plainText(article.metaDescription, tokens),
       image: absoluteUrl('/image-casablanca.jpg'),
       datePublished: article.datePublished,
       dateModified: article.dateModified,
-      inLanguage: 'fr',
+      inLanguage: locale,
       isPartOf: { '@id': WEBSITE_ID },
-      mainEntityOfPage: absoluteUrl(path),
+      mainEntityOfPage: url,
       author: { '@id': BUSINESS_ID },
       publisher: { '@id': BUSINESS_ID },
     },
     breadcrumbNode(
-      'fr',
+      locale,
       [
         { name: labels.home, path: '/' },
         { name: labels.blog, path: '/blog' },
@@ -141,13 +160,14 @@ export default async function ArticlePage({ params }: Props) {
       ],
       path,
     ),
-    ...(faq.length > 0 ? [faqNode('fr', faq, path)] : []),
+    ...(faq.length > 0 ? [faqNode(locale, faq, path)] : []),
   ]);
 
-  const updated = formatArticleDate(article.dateModified);
+  const updated = formatArticleDate(article.dateModified, locale);
   const minutes = readingMinutes(article);
-  // « À lire aussi » : trois autres articles, les plus récemment mis à jour (le guide pilier est déjà dans les pages utiles).
-  const further = ARTICLES.filter((other) => other.slug !== article.slug && other.slug !== PILLAR_SLUG)
+  // « À lire aussi » : trois autres articles de la même langue, les plus récemment mis à jour (le guide pilier est déjà dans les pages utiles).
+  const further = listArticles(locale)
+    .filter((other) => other.key !== article.key && other.key !== PILLAR_KEY)
     .sort((a, b) => b.dateModified.localeCompare(a.dateModified))
     .slice(0, 3);
 
@@ -158,7 +178,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mx-auto max-w-[720px]">
           <header>
             <Breadcrumbs
-              locale="fr"
+              locale={locale}
               items={[
                 { name: labels.home, path: '/' },
                 { name: labels.blog, path: '/blog' },
@@ -167,30 +187,30 @@ export default async function ArticlePage({ params }: Props) {
             />
             <h1 className="t-h1-page mt-3">{resolveTokens(article.h1, tokens)}</h1>
             <p className="mt-3 text-sm text-cream-faint">
-              {tr('fr', 'ui.updated').replace('{date}', updated)} · {tr('fr', 'ui.readingTime').replace('{count}', String(minutes))} ·{' '}
-              {tr('fr', 'ui.byTeam')}
+              {t('ui.updated').replace('{date}', updated)} · {t('ui.readingTime').replace('{count}', String(minutes))} ·{' '}
+              {t('ui.byTeam')}
             </p>
             <p className="mt-5 text-lg leading-relaxed text-cream">
-              <RichText text={article.intro} locale="fr" tokens={tokens} />
+              <RichText text={article.intro} locale={locale} tokens={tokens} />
             </p>
           </header>
 
           <div className="mt-8">
-            <SeoToc locale="fr" sections={article.sections} tokens={tokens} />
+            <SeoToc locale={locale} sections={article.sections} tokens={tokens} />
           </div>
 
           <div className="mt-10 space-y-12">
             <SeoSections
               sections={article.sections}
-              locale="fr"
+              locale={locale}
               tokens={tokens}
               vehicles={[]}
-              inlineCta={<InlineCta locale="fr" />}
+              inlineCta={<InlineCta locale={locale} />}
             />
             {usefulLinks.length > 0 && (
               <aside aria-labelledby="pages-utiles" className="card px-5 py-4 sm:px-6">
                 <h2 id="pages-utiles" className="t-h3">
-                  Pages utiles
+                  {USEFUL_TITLE[locale]}
                 </h2>
                 <ul className="mt-2 divide-y divide-white/[0.06]">
                   {usefulLinks.map((link) => (
@@ -201,7 +221,7 @@ export default async function ArticlePage({ params }: Props) {
                       >
                         <span className="min-w-0">{link.label}</span>
                         <ArrowRight
-                          className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5"
+                          className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100"
                           aria-hidden="true"
                         />
                       </Link>
@@ -211,7 +231,7 @@ export default async function ArticlePage({ params }: Props) {
               </aside>
             )}
             <div className="cv-auto">
-              <SeoFaq locale="fr" items={article.faq} tokens={tokens} />
+              <SeoFaq locale={locale} items={article.faq} tokens={tokens} />
             </div>
             {article.sources && article.sources.length > 0 && (
               <section className="cv-auto">
@@ -232,17 +252,17 @@ export default async function ArticlePage({ params }: Props) {
 
         <div className="mt-14 space-y-12">
           <RelatedCards
-            title={tr('fr', 'ui.related')}
+            title={t('ui.related')}
             items={further.map((other) => ({
               href: `/blog/${other.slug}`,
               label: other.h1,
-              hint: tr('fr', 'ui.readingTime').replace('{count}', String(readingMinutes(other))),
+              hint: t('ui.readingTime').replace('{count}', String(readingMinutes(other))),
             }))}
           />
-          <RelatedLinks locale="fr" items={related} />
+          <RelatedLinks locale={locale} items={related} />
         </div>
       </article>
-      <CtaBand locale="fr" minPrice={stats.minPrice} />
+      <CtaBand locale={locale} minPrice={stats.minPrice} />
     </>
   );
 }

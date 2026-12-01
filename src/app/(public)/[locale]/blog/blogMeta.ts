@@ -1,4 +1,8 @@
 import type { Article } from '@/content/types';
+import type { Locale } from '@/lib/i18n/translations';
+
+/** Format des dates d'article : chiffres latins partout, comme le reste du site. */
+const DATE_LOCALE: Record<Locale, string> = { fr: 'fr-FR', en: 'en-GB', ar: 'ar-MA' };
 
 /** Mots du texte de l'article (intro, sections, FAQ), pour le temps de lecture. */
 function wordCount(article: Article): number {
@@ -24,6 +28,6 @@ export function readingMinutes(article: Article): number {
   return Math.max(1, Math.round(wordCount(article) / 200));
 }
 
-export function formatArticleDate(iso: string): string {
-  return new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
+export function formatArticleDate(iso: string, locale: Locale = 'fr'): string {
+  return new Intl.DateTimeFormat(DATE_LOCALE[locale], { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(iso));
 }

@@ -4,6 +4,8 @@ import type { Locale } from '@/lib/i18n/translations';
  * Registre des pages SEO : une clé stable, une adresse par langue.
  * Ce fichier est importé côté client (sélecteur de langue) : il ne doit contenir que des adresses.
  * Une langue absente signifie que la page n'existe pas dans cette langue.
+ * Une langue listée dans DRAFTS (plus bas) a son adresse réservée mais n'est pas publiée.
+ * Convention : l'anglais et l'arabe partagent la même adresse, en anglais latin.
  */
 const COMMERCIAL = {
   aeroport: {
@@ -20,18 +22,22 @@ const COMMERCIAL = {
   'suv-luxe': {
     fr: '/location-suv-luxe-casablanca',
     en: '/luxury-suv-rental-casablanca',
+    ar: '/luxury-suv-rental-casablanca',
   },
   'luxe-aeroport': {
     fr: '/location-voiture-luxe-aeroport-casablanca',
     en: '/luxury-car-rental-casablanca-airport',
+    ar: '/luxury-car-rental-casablanca-airport',
   },
   'luxe-longue-duree': {
     fr: '/location-voiture-luxe-longue-duree-casablanca',
     en: '/long-term-luxury-car-rental-casablanca',
+    ar: '/long-term-luxury-car-rental-casablanca',
   },
   berline: {
     fr: '/location-berline-casablanca',
     en: '/sedan-rental-casablanca',
+    ar: '/sedan-rental-casablanca',
   },
   suv: {
     fr: '/location-suv-casablanca',
@@ -95,13 +101,30 @@ const COMMERCIAL = {
 } as const;
 
 const LOCAL = {
-  maarif: { fr: '/location-voiture-maarif-casablanca' },
-  'casa-voyageurs': { fr: '/location-voiture-gare-casa-voyageurs' },
-  bouskoura: { fr: '/location-voiture-bouskoura' },
-  mohammedia: { fr: '/location-voiture-mohammedia' },
+  maarif: {
+    fr: '/location-voiture-maarif-casablanca',
+    en: '/car-rental-maarif-casablanca',
+    ar: '/car-rental-maarif-casablanca',
+  },
+  'casa-voyageurs': {
+    fr: '/location-voiture-gare-casa-voyageurs',
+    en: '/car-rental-casa-voyageurs-station',
+    ar: '/car-rental-casa-voyageurs-station',
+  },
+  bouskoura: {
+    fr: '/location-voiture-bouskoura',
+    en: '/car-rental-bouskoura',
+    ar: '/car-rental-bouskoura',
+  },
+  mohammedia: {
+    fr: '/location-voiture-mohammedia',
+    en: '/car-rental-mohammedia',
+    ar: '/car-rental-mohammedia',
+  },
   mre: {
     fr: '/location-voiture-mre-casablanca',
     en: '/car-rental-moroccans-abroad-casablanca',
+    ar: '/car-rental-moroccans-abroad-casablanca',
   },
   marrakech: {
     fr: '/location-voiture-casablanca-marrakech',
@@ -112,14 +135,17 @@ const LOCAL = {
   'livraison-marrakech': {
     fr: '/location-voiture-marrakech',
     en: '/car-rental-marrakech',
+    ar: '/car-rental-marrakech',
   },
   europe: {
     fr: '/location-voiture-casablanca-depuis-france-europe',
     en: '/car-rental-casablanca-from-europe',
+    ar: '/car-rental-casablanca-from-europe',
   },
   'agence-vs-international': {
     fr: '/agence-locale-ou-loueur-international-casablanca',
     en: '/local-agency-or-international-car-rental-casablanca',
+    ar: '/local-agency-or-international-car-rental-casablanca',
   },
 } as const;
 
@@ -130,8 +156,46 @@ type RoutePaths = Partial<Record<Locale, string>>;
 
 export const SEO_ROUTE_KEYS = Object.keys(SEO_ROUTES) as SeoRouteKey[];
 
-export function getRoutePaths(key: SeoRouteKey): RoutePaths {
+/**
+ * BROUILLONS : langues dont l'adresse est réservée ci-dessus mais dont le texte n'est pas encore écrit.
+ *
+ * Tant qu'une langue figure ici, la page N'EXISTE PAS dans cette langue : aucune route servie (404),
+ * aucun lien (menus, pages liées, liens `route:`), aucun hreflang, absente du sitemap, et le sélecteur
+ * de langue renvoie vers l'accueil. Son fichier de contenu, un squelette marqué « TODO », reste dans
+ * src/content/pages/<langue>/<clé>.ts et enregistré dans src/content/pages/index.ts.
+ *
+ * Publier une langue :
+ *   1. écrire le texte dans src/content/pages/<langue>/<clé>.ts (plus aucun « TODO ») ;
+ *   2. retirer la langue de la liste ci-dessous (supprimer la ligne quand la liste devient vide) ;
+ *   3. dater la langue dans SEO_PAGES_LAST_MODIFIED (src/app/sitemap.ts), ex. { fr: '2026-11-26', ar: 'AAAA-MM-JJ' }.
+ * Un test (__tests__/unit/seoDrafts.test.ts) refuse toute langue publiée sans contenu ou contenant encore « TODO ».
+ */
+const DRAFTS: { readonly [K in SeoRouteKey]?: readonly Locale[] } = {};
+
+/** Vrai si la page est encore un brouillon dans cette langue (adresse réservée, non publiée). */
+export function isDraft(key: SeoRouteKey, locale: Locale): boolean {
+  return DRAFTS[key]?.includes(locale) ?? false;
+}
+
+/** Toutes les adresses réservées, brouillons compris : pour les tests et les outils, jamais pour un lien. */
+export function getReservedRoutePaths(key: SeoRouteKey): RoutePaths {
   return SEO_ROUTES[key] as RoutePaths;
+}
+
+/** Adresses publiées : celles du registre, moins les langues en brouillon. Calculées une fois. */
+const PUBLISHED = Object.fromEntries(
+  SEO_ROUTE_KEYS.map((key) => {
+    const paths: RoutePaths = {};
+    for (const [locale, path] of Object.entries(getReservedRoutePaths(key))) {
+      if (path && !isDraft(key, locale as Locale)) paths[locale as Locale] = path;
+    }
+    return [key, paths];
+  }),
+) as Record<SeoRouteKey, RoutePaths>;
+
+/** Adresses PUBLIÉES d'une page, par langue : la seule source des routes, liens, hreflang et sitemap. */
+export function getRoutePaths(key: SeoRouteKey): RoutePaths {
+  return PUBLISHED[key];
 }
 
 export function getRoutePath(key: SeoRouteKey, locale: Locale): string | undefined {

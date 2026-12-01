@@ -85,6 +85,15 @@ export type Article = {
   sources?: { label: string; url: string }[];
 };
 
+/**
+ * Traduction d'un article (src/content/blog/<langue>/<slug français>.ts) : les mêmes champs, sauf
+ * l'adresse, tenue dans src/lib/seo/blogRoutes.ts avec le statut de brouillon.
+ * Dates : celles de la traduction (publication, dernière mise à jour du texte traduit).
+ * Liens : `route:` pour les pages SEO ; un autre article par l'adresse de sa version dans la même
+ * langue (/blog/<slug traduit>), ou par son adresse complète en français (https://www.yourent.ma/blog/…).
+ */
+export type ArticleTranslation = Omit<Article, 'slug'>;
+
 /** Texte unique d'une fiche véhicule. */
 export type ModelCopy = {
   /** 150 à 250 mots, en paragraphes : à qui s'adresse ce modèle, à Casablanca et au Maroc. */

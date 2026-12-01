@@ -42,7 +42,9 @@ describe('alternatePathname', () => {
     );
   });
   it('renvoie vers l’accueil quand la page n’existe pas dans la langue visée', () => {
-    expect(alternatePathname('/location-voiture-maarif-casablanca', 'en')).toBe('/en');
+    // Toutes les pages SEO existent désormais dans les trois langues : un article non traduit sert d'exemple.
+    expect(alternatePathname('/blog/conduire-a-casablanca', 'en')).toBe('/en');
+    expect(alternatePathname('/location-voiture-maarif-casablanca', 'en')).toBe('/en/car-rental-maarif-casablanca');
   });
   it('garde les pages communes et renvoie les articles vers l’accueil', () => {
     expect(alternatePathname('/catalogue/porsche-macan', 'ar')).toBe('/ar/catalogue/porsche-macan');

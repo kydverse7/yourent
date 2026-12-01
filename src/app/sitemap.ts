@@ -1,8 +1,9 @@
 import type { MetadataRoute } from 'next';
-import { ARTICLES } from '@/content/blog';
+import { ARTICLES, articleVersions, getArticlePaths, listArticles, type LocalizedArticle } from '@/content/blog';
 import { loadPageContent, PAGE_KEYS_WITH_CONTENT } from '@/content/pages';
 import { DEFAULT_LOCALE, LOCALES, localePath } from '@/lib/i18n/routing';
 import type { Locale } from '@/lib/i18n/translations';
+import { getBlogIndexPaths } from '@/lib/seo/blogRoutes';
 import { getFleetModels } from '@/lib/seo/fleet';
 import { getRoutePaths, type SeoRouteKey } from '@/lib/seo/routes';
 import { absoluteUrl } from '@/lib/site';
@@ -29,14 +30,19 @@ const CATALOGUE_LAST_MODIFIED = '2026-11-26';
 /** Fiches véhicule : textes de src/content/models (fr, en, ar) et phrases communes (model.* dans src/lib/i18n). */
 const MODEL_PAGES_LAST_MODIFIED = '2026-12-01';
 
-/** Pages SEO (src/content/pages). Une page ajoutée sans date ici ne compile pas. */
+/**
+ * Pages SEO (src/content/pages). Une page ajoutée sans date ici ne compile pas.
+ * Les langues en brouillon (DRAFTS de src/lib/seo/routes.ts) ne sont pas publiées : en publier une,
+ * c'est aussi lui donner sa date ici, ex. berline: { fr: '2026-11-26', en: '2026-11-26', ar: 'AAAA-MM-JJ' }
+ * (une langue sans date propre prend celle du français).
+ */
 const SEO_PAGES_LAST_MODIFIED: Record<SeoRouteKey, ContentDate> = {
   aeroport: '2026-12-01',
   luxe: '2026-12-01',
-  'suv-luxe': '2026-11-26',
-  'luxe-aeroport': '2026-11-26',
+  'suv-luxe': { fr: '2026-11-26', en: '2026-11-26', ar: '2026-12-01' },
+  'luxe-aeroport': { fr: '2026-11-26', en: '2026-11-26', ar: '2026-12-01' },
   'luxe-longue-duree': '2026-12-01',
-  berline: '2026-11-26',
+  berline: { fr: '2026-11-26', en: '2026-11-26', ar: '2026-12-01' },
   suv: '2026-11-26',
   automatique: { fr: '2026-11-05', en: '2026-11-05', ar: '2026-11-26' },
   'longue-duree': '2026-12-01',
@@ -52,15 +58,15 @@ const SEO_PAGES_LAST_MODIFIED: Record<SeoRouteKey, ContentDate> = {
   faq: '2026-11-26',
   'a-propos': '2026-11-26',
   contact: '2026-11-26',
-  maarif: '2026-11-26',
-  'casa-voyageurs': '2026-11-05',
-  bouskoura: '2026-11-05',
-  mohammedia: '2026-11-26',
+  maarif: { fr: '2026-11-26', en: '2026-12-01', ar: '2026-12-01' },
+  'casa-voyageurs': { fr: '2026-11-05', en: '2026-12-01', ar: '2026-12-01' },
+  bouskoura: { fr: '2026-11-05', en: '2026-12-01', ar: '2026-12-01' },
+  mohammedia: { fr: '2026-11-26', en: '2026-12-01', ar: '2026-12-01' },
   mre: '2026-12-01',
   marrakech: '2026-12-01',
   'livraison-marrakech': '2026-12-01',
   europe: '2026-12-01',
-  'agence-vs-international': '2026-11-05',
+  'agence-vs-international': { fr: '2026-11-05', en: '2026-11-05', ar: '2026-12-01' },
 };
 
 type PathsByLocale = Partial<Record<Locale, string>>;
@@ -135,15 +141,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entries.push(...entriesFor(paths, SEO_PAGES_LAST_MODIFIED[key], 'monthly', 0.8));
   }
 
-  /* ── Blog (français seulement) : chaque article porte sa propre date ── */
+  /*
+   * ── Blog : le français, et chaque traduction publiée (hors brouillons de src/lib/seo/blogRoutes.ts) ──
+   * Chaque version porte sa propre date ; la liste d'une langue prend la date de son article le plus récent.
+   */
   if (ARTICLES.length > 0) {
-    const latest = ARTICLES.reduce(
-      (max, article) => (article.dateModified > max ? article.dateModified : max),
-      ARTICLES[0].dateModified,
-    );
-    entries.push(...entriesFor({ fr: '/blog' }, latest, 'weekly', 0.6));
+    const indexDates: Partial<Record<Locale, string>> = {};
+    for (const locale of LOCALES) {
+      for (const article of listArticles(locale)) {
+        const latest = indexDates[locale];
+        if (!latest || article.dateModified > latest) indexDates[locale] = article.dateModified;
+      }
+    }
+    entries.push(...entriesFor(getBlogIndexPaths(), indexDates, 'weekly', 0.6));
     for (const article of ARTICLES) {
-      entries.push(...entriesFor({ fr: `/blog/${article.slug}` }, article.dateModified, 'monthly', 0.6));
+      const dates: Partial<Record<Locale, string>> = {};
+      for (const [locale, version] of Object.entries(articleVersions(article.slug)) as [Locale, LocalizedArticle][]) {
+        dates[locale] = version.dateModified;
+      }
+      entries.push(...entriesFor(getArticlePaths(article.slug), dates, 'monthly', 0.6));
     }
   }
 

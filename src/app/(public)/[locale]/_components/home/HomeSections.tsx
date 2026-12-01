@@ -347,7 +347,7 @@ export function WhyCards({ locale, vehicleCount }: { locale: Locale; vehicleCoun
   );
 }
 
-/* ═══ Conseils et guides : les trois derniers articles du blog (en français) ═══ */
+/* ═══ Conseils et guides : les trois derniers articles du blog dans la langue de la page ═══ */
 export type BlogTeaser = { slug: string; title: string; excerpt: string; meta: string };
 
 /** Motif de chaque carte : une route au trait, tracée quand la carte entre à l'écran. */

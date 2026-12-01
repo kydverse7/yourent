@@ -1,6 +1,6 @@
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { ARTICLES } from '@/content/blog';
+import { listArticles } from '@/content/blog';
 import { t as tr, type Locale } from '@/lib/i18n';
 import { isLocale } from '@/lib/i18n/routing';
 import { getFleetModels, getFleetStats } from '@/lib/seo/fleet';
@@ -91,19 +91,16 @@ export default async function PublicHomePage({ params }: Props) {
     a: t(`faq.a${index + 1}`),
   }));
 
-  /* Le blog n'existe qu'en français : les trois articles mis à jour le plus récemment. */
-  const articles =
-    locale === 'fr'
-      ? [...ARTICLES]
-          .sort((a, b) => b.dateModified.localeCompare(a.dateModified))
-          .slice(0, 3)
-          .map((article) => ({
-            slug: article.slug,
-            title: article.h1,
-            excerpt: article.excerpt,
-            meta: `${formatArticleDate(article.dateModified)} · ${t('ui.readingTime').replace('{count}', String(readingMinutes(article)))}`,
-          }))
-      : [];
+  /* Les trois articles de la langue mis à jour le plus récemment ; aucun dans une langue sans article publié. */
+  const articles = listArticles(locale)
+    .sort((a, b) => b.dateModified.localeCompare(a.dateModified))
+    .slice(0, 3)
+    .map((article) => ({
+      slug: article.slug,
+      title: article.h1,
+      excerpt: article.excerpt,
+      meta: `${formatArticleDate(article.dateModified, locale)} · ${t('ui.readingTime').replace('{count}', String(readingMinutes(article)))}`,
+    }));
 
   const jsonLd = jsonLdString([
     websiteNode(locale),
