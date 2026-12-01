@@ -77,12 +77,12 @@ const page: LocalizedPage = {
         ],
       },
       {
-        h2: 'Dirhams, euros et caution : le budget à prévoir',
+        h2: 'Dirhams et caution : le budget à prévoir',
         blocks: [
           { type: 'pricing' },
           {
             type: 'p',
-            text: "Les tarifs sont fixés en dirhams, et la location est facturée dans cette monnaie. L'équivalent en euros affiché dans les tableaux reste donc indicatif. Votre banque peut aussi appliquer son propre taux de change et ses frais : renseignez-vous auprès d'elle avant de partir.",
+            text: "Les tarifs sont fixés en dirhams, et la location est facturée dans cette monnaie. Votre banque peut appliquer son propre taux de change et ses frais : renseignez-vous auprès d'elle avant de partir.",
           },
           {
             type: 'p',
@@ -100,6 +100,10 @@ const page: LocalizedPage = {
           {
             type: 'p',
             text: "Vous visez le sud dès l'atterrissage ? Notre page [Casablanca Marrakech en voiture](route:marrakech) présente l'itinéraire et les modèles adaptés. Si votre vol atterrit directement à Marrakech, la voiture peut vous attendre à l'aéroport Marrakech-Ménara, avec une livraison gratuite là aussi, comme l'explique la page [location de voiture à Marrakech](route:livraison-marrakech). Et comme la location dure 5 jours minimum, gardez ce seuil en tête pour un court séjour.",
+          },
+          {
+            type: 'p',
+            text: 'Pour l’été, l’article [MRE : réserver sa voiture de location pour l’été](/blog/mre-reserver-voiture-ete) donne des repères de réservation, et notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide) détaille les étapes. Si vous logez en périphérie, voyez la [location de voiture à Bouskoura](route:bouskoura) ou la [location de voiture à Mohammedia](route:mohammedia), et la [location de voiture au Maârif](route:maarif) pour le quartier de l’agence.',
           },
         ],
       },
@@ -128,8 +132,8 @@ const page: LocalizedPage = {
         a: "Le conducteur doit avoir 21 ans minimum, quel que soit son pays de résidence. Pensez aussi au passeport et au justificatif de domicile.",
       },
       {
-        q: 'Les prix sont-ils en euros ?',
-        a: "Non, ils sont en dirhams, à partir de {minPrice} DH par jour. Les tableaux ajoutent un équivalent en euros à titre indicatif, puis l'équipe confirme le montant pour vos dates.",
+        q: 'Dans quelle monnaie sont les prix ?',
+        a: "Les prix sont en dirhams, à partir de {minPrice} DH par jour, et la location est facturée en dirhams. L'équipe confirme le montant pour vos dates.",
       },
       {
         q: 'Mon vol arrive tard : la voiture sera-t-elle là ?',

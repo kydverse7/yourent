@@ -65,6 +65,26 @@ const page: PageContent = {
         },
       ],
     },
+    {
+      h2: 'Requirements to rent a Porsche: age, licence, deposit',
+      blocks: [
+        {
+          type: 'table',
+          head: ['Requirement', 'For the Porsche Macan'],
+          rows: [
+            ['Minimum age', '21'],
+            ['Licence', 'Held for more than 2 years (international driving permit accepted for foreign tourists)'],
+            ['Documents', 'CIN or passport, proof of address'],
+            ['Deposit', 'From {caution:porsche-macan}, by cheque, cash or card imprint, returned when the car comes back in good condition'],
+            ['Rental period', '5 days minimum'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'The team confirms the deposit amount before pick-up. The full rules are in the [car rental requirements](route:conditions).',
+        },
+      ],
+    },
   ],
   faq: [
     {
@@ -77,7 +97,7 @@ const page: PageContent = {
     },
     {
       q: 'What deposit is needed for the Macan?',
-      a: 'The price table above gives the minimum, then the team confirms the amount. You pay it at pick-up by cheque, in cash or by card imprint, and recover it when the Macan comes back in good condition.',
+      a: 'The Macan deposit starts from {caution:porsche-macan}, as the requirements table above shows. You pay it at pick-up by cheque, in cash or by card imprint, and recover it when the Macan comes back in good condition.',
     },
     {
       q: 'Can I book the Porsche in advance for an airport arrival?',

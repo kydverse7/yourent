@@ -3,7 +3,7 @@ import type { PageContent } from '../../types';
 const page: PageContent = {
   metaTitle: 'Yourent Car Rental Agency in Casablanca | Yourent',
   metaDescription:
-    'Yourent car rental agency in Casablanca: {vehicleCount} cars, {modelCount} models from {fleetMin} MAD a day, rated 4.8 out of 5 on Google (173 reviews), open 7 days a week.',
+    'Yourent car rental agency in Casablanca: {vehicleCount} cars, {modelCount} models from {fleetMin} MAD a day, rated 4.8/5 on Google (173 reviews), open 7 days a week.',
   eyebrow: 'About',
   h1: 'Yourent, car rental agency in Casablanca',
   intro:

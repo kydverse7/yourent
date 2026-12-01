@@ -7,7 +7,7 @@ const page: PageContent = {
   eyebrow: 'Budget cars',
   h1: 'Cheap car rental in Casablanca: our lowest-priced cars',
   intro:
-    'Yourent offers cheap car rental in Casablanca from {minPrice} MAD per day for the Fiat 500 and the Opel Corsa, up to {maxPrice} MAD for the Dacia Duster. Delivery is free in Casablanca and at Mohammed V airport, and comprehensive insurance with an excess is included. Rentals start at 5 days.',
+    'Yourent offers cheap car rental in Casablanca from {minPrice} MAD per day for the Fiat 500 and the Opel Corsa, up to {maxPrice} MAD for the Dacia Duster. Delivery is free in Casablanca and at Mohammed V airport, and comprehensive insurance with an excess is included. Rentals start at 5 days: a Fiat 500 comes to {total:5:fiat-500} for 5 days, delivery included.',
   breadcrumb: 'Cheap car',
   vehicles: { maxPrice: 500, sort: 'asc' },
   sections: [
@@ -16,7 +16,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'For a **cheap car rental in Casablanca**, four models in the fleet stay at {maxPrice} MAD per day or less. The prices below are daily rates for 5 to 10 days; the table also gives the rate after 10 days, which is lower on most of them.',
+          text: 'For a **cheap car rental in Casablanca**, four models in the fleet stay at {maxPrice} MAD per day or less. The prices below are daily rates for 5 to 10 days; the table also gives the rate after 10 days as it applies today.',
         },
         { type: 'pricing' },
         {
@@ -69,6 +69,46 @@ const page: PageContent = {
       ],
     },
     {
+      h2: 'The real cost of a cheap rental: 5 days minimum',
+      blocks: [
+        {
+          type: 'p',
+          text: 'At Yourent, rentals start at 5 days. The right habit is therefore to look at the total rather than the daily rate. Here is what a 5-day rental costs, worked out from the current rates (daily rate multiplied by 5).',
+        },
+        {
+          type: 'table',
+          head: ['Model', 'Daily rate', 'Total for 5 days'],
+          rows: [
+            ['[Fiat 500](/catalogue/fiat-500)', '{price:fiat-500} MAD', '{total:5:fiat-500}'],
+            ['[Opel Corsa](/catalogue/opel-corsa)', '{price:opel-corsa} MAD', '{total:5:opel-corsa}'],
+            ['[Fiat 500 Cabriolet](/catalogue/fiat-500-cabriolet)', '{price:fiat-500-cabriolet} MAD', '{total:5:fiat-500-cabriolet}'],
+            ['[Dacia Duster](/catalogue/dacia-duster)', '{price:dacia-duster} MAD', '{total:5:dacia-duster}'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'These amounts include free delivery in Casablanca and at the airport, and comprehensive insurance with an excess. Fuel, tolls and the deposit (returned when the car comes back in good condition) are not part of the total.',
+        },
+      ],
+    },
+    {
+      h2: 'Why a 5-day rental is good value',
+      blocks: [
+        {
+          type: 'p',
+          text: 'On a rental of 5 days or more, the total is what counts, and several usual costs are already included at Yourent.',
+        },
+        {
+          type: 'list',
+          items: [
+            '**Free delivery**: the car is handed over at your address in Casablanca or at the airport, at no extra charge.',
+            '**A clear total**: the table above gives the cost of 5 days for each model, worked out from the current rates.',
+            '**One contract for a long stay**: for several weeks, a single contract for the whole period saves you renewing the rental and changing cars.',
+          ],
+        },
+      ],
+    },
+    {
       h2: 'Why there are no rock-bottom prices',
       blocks: [
         {
@@ -99,7 +139,7 @@ const page: PageContent = {
         },
         {
           type: 'p',
-          text: 'Rates are set and billed in Moroccan dirhams; the euro figure in the table is a guide only. There is no delivery charge in Casablanca or at the airport, and nothing is paid online.',
+          text: 'Rates are set and billed in Moroccan dirhams. There is no delivery charge in Casablanca or at the airport, and nothing is paid online.',
         },
       ],
     },
@@ -134,7 +174,7 @@ const page: PageContent = {
         {
           type: 'list',
           items: [
-            '**Rent for longer**: after 10 days, the daily rate falls by itself on most models, as the [long-term car rental](route:longue-duree) page shows.',
+            '**Rent for longer**: the daily rate after 10 days is shown in the table for each model, as the [long-term car rental](route:longue-duree) page shows.',
             '**Pick a small car**: for Casablanca city driving, the Fiat 500 or the Opel Corsa is plenty.',
             '**Get it delivered**: since delivery is free, you avoid trips to an agency.',
             '**Book with exact dates**: the catalogue search shows which cars are free, and the team confirms the exact price.',
@@ -156,7 +196,7 @@ const page: PageContent = {
   faq: [
     {
       q: 'What is the lowest price to rent a car in Casablanca at Yourent?',
-      a: 'From {minPrice} MAD per day, for the Fiat 500 and the Opel Corsa. The table on this page gives the reduced rate after 10 days.',
+      a: 'From {minPrice} MAD per day, for the Fiat 500 and the Opel Corsa, which is {total:5:fiat-500} for the 5-day minimum. The table on this page gives the rate after 10 days.',
     },
     {
       q: 'What does the rental price include?',

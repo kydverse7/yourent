@@ -39,6 +39,7 @@ type BuildMetadataInput = {
   title: string;
   description: string;
   image?: { url: string; alt: string };
+  /** Variantes filtrées (marque, type, dates) : hors de l'index, mais leurs liens restent suivis. */
   noindex?: boolean;
   type?: 'website' | 'article';
 };
@@ -79,7 +80,7 @@ export function buildMetadata({
       images: images.map((item) => item.url),
     },
     robots: noindex
-      ? { index: false, follow: false }
+      ? { index: false, follow: true }
       : {
           index: true,
           follow: true,

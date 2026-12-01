@@ -85,6 +85,18 @@ const page: LocalizedPage = {
             text: "Pour louer un Range Rover, il faut avoir au moins 21 ans et un permis de plus de 2 ans. Présentez aussi une pièce d'identité valide (CIN ou passeport) et un justificatif de domicile. Le permis international est accepté pour les touristes étrangers, et nos [conditions de location de voiture](route:conditions) détaillent le reste.",
           },
           {
+            type: "table",
+            head: ["Modèle", "Caution dès"],
+            rows: [
+              ["[Range Rover Evoque](/catalogue/range-rover-evoque)", "{caution:range-rover-evoque}"],
+              ["[Range Rover Sport](/catalogue/range-rover-sport)", "{caution:range-rover-sport}"],
+            ],
+          },
+          {
+            type: "p",
+            text: "La caution se laisse au départ, par chèque, en espèces ou par empreinte de carte. Elle vous est rendue quand la voiture revient en bon état.",
+          },
+          {
             type: "p",
             text: "La demande en ligne n'engage aucun paiement, puisque le règlement se fait ensuite avec l'équipe. Vous pouvez modifier ou annuler gratuitement jusqu'à 24 h avant la prise en charge.",
           },
@@ -110,7 +122,7 @@ const page: LocalizedPage = {
       },
       {
         q: "Quelle caution faut-il prévoir pour un Range Rover ?",
-        a: "Elle varie selon le modèle et se règle au départ, par chèque, en espèces ou par empreinte de carte. On vous la rend au retour du véhicule en bon état, et son montant exact vous est donné à la confirmation.",
+        a: "Elle est à partir de {caution:range-rover-evoque} pour l'Evoque et à partir de {caution:range-rover-sport} pour le Sport, selon le tableau ci-dessus. Elle se règle au départ, par chèque, en espèces ou par empreinte de carte. On vous la rend au retour du véhicule en bon état, et l'équipe la confirme avant le départ.",
       },
       {
         q: "Quel âge faut-il pour louer un Range Rover à Casablanca ?",

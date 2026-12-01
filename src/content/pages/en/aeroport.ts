@@ -1,7 +1,7 @@
 import type { PageContent } from '../../types';
 
 const page: PageContent = {
-  metaTitle: 'Car Rental Casablanca Airport (CMN), Free Delivery | Yourent',
+  metaTitle: 'Casablanca Airport Car Hire & Rental (CMN) | Yourent',
   metaDescription:
     'Car rental at Casablanca airport (CMN): car hire from {minPrice} MAD/day, delivered free on arrival at Mohammed V. 5-day minimum, rated 4.8/5 on Google.',
   eyebrow: 'Mohammed V Airport',
@@ -42,11 +42,11 @@ const page: PageContent = {
       ],
     },
     {
-      h2: 'Mohammed V airport car rental: how the handover works',
+      h2: 'How delivery works at Mohammed V airport',
       blocks: [
         {
           type: 'p',
-          text: 'Here is the whole process, from your request to the return.',
+          text: 'Here is the whole process, from your request to the return. Meetings are arranged between 8 am and 10 pm, every day, and the team confirms the exact point on WhatsApp.',
         },
         {
           type: 'list',
@@ -155,7 +155,7 @@ const page: PageContent = {
         { type: 'pricing' },
         {
           type: 'p',
-          text: 'On most models, the daily rate drops automatically after 10 days, although high season can suspend this. Airport delivery is free, so you pay only for the rental. All models and their terms are on the [car rental prices in Casablanca](route:tarifs) page.',
+          text: 'On most models, the daily rate drops automatically after 10 days. Airport delivery is free, so you pay only for the rental. All models and their terms are on the [car rental prices in Casablanca](route:tarifs) page.',
         },
       ],
     },
@@ -210,6 +210,18 @@ const page: PageContent = {
     {
       q: 'Can I return the car at the airport at the end of the rental?',
       a: 'The return place is agreed with the team at confirmation. Mention it in your request so they can answer on WhatsApp before you travel.',
+    },
+    {
+      q: 'At what times can the car be handed over at the airport?',
+      a: 'The team works from 8 am to 10 pm, 7 days a week. Give your arrival time in the request and the team arranges the meeting with you on WhatsApp.',
+    },
+    {
+      q: 'How much does an airport rental cost, and for how many days?',
+      a: 'Rates start from {minPrice} MAD per day depending on the model, and the minimum rental is 5 days: there is no daily or weekend rental. Delivery to the airport adds nothing to the price, because it is free.',
+    },
+    {
+      q: 'What is checked when the car is handed over?',
+      a: 'You show your ID and driving licence, the deposit is taken, and the condition of the car is checked with you before you leave. Note the fuel level and any existing scratches with the team: it makes the return easier.',
     },
   ],
   related: ['tarifs', 'conditions', 'suv', 'automatique', 'luxe-aeroport', 'europe', 'maroc', 'livraison-marrakech'],

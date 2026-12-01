@@ -8,7 +8,7 @@ const article: Article = {
   intro: `Pour une famille, la bonne voiture de location se choisit dans cet ordre : le nombre de passagers, le volume des valises, puis les kilomètres prévus. Le nombre de places figure sur la fiche de chaque modèle ; ensuite, ce sont le coffre, la boîte de vitesses et le carburant qui font la différence. Un SUV diesel comme le Dacia Duster ou le Kia Sorento convient à la plupart des séjours en famille, tandis qu'une berline hybride suffit à trois. Voici comment trancher, modèle par modèle.`,
   excerpt: `Passagers, valises, boîte de vitesses, carburant et durée du séjour : la méthode pour choisir une voiture de location en famille ou pour des vacances MRE, avec les modèles à comparer.`,
   datePublished: '2026-11-26',
-  dateModified: '2026-11-27',
+  dateModified: '2026-12-01',
   sections: [
     {
       h2: `Commencez par compter : passagers, valises, kilomètres`,
@@ -119,7 +119,7 @@ const article: Article = {
         },
         {
           type: 'p',
-          text: `D'abord, le prix se joue sur la durée : au-delà de 10 jours, le tarif par jour baisse sur la plupart des modèles, sauf si la haute saison suspend cette réduction. Faites confirmer le total pour vos dates. Ensuite, un modèle précis peut déjà être loué si vous attendez le dernier moment : envoyez votre demande dès que vos billets sont pris.`,
+          text: `D'abord, le prix se joue sur la durée : au-delà de 10 jours, le tarif par jour baisse sur la plupart des modèles. Faites confirmer le total pour vos dates. Ensuite, un modèle précis peut déjà être loué si vous attendez le dernier moment : envoyez votre demande dès que vos billets sont pris.`,
         },
         {
           type: 'p',

@@ -125,6 +125,10 @@ const page: LocalizedPage = {
             type: 'p',
             text: "Avant de quitter Casablanca, enregistrez le +212 6 61 23 62 31 dans votre téléphone. En cas de panne, un véhicule de remplacement est envoyé dans les plus brefs délais ; demandez cependant à l'équipe comment cela s'organise si loin de l'agence. Pour un circuit plus large, la page [location de voiture au Maroc](route:maroc) donne d'autres repères.",
           },
+          {
+            type: 'p',
+            text: 'Pour préparer l’aller, notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide) reprend les étapes de la réservation. L’article [aéroport Marrakech-Ménara : récupérer sa voiture de location](/blog/aeroport-marrakech-menara-voiture-location) concerne ceux qui finissent par un vol à Marrakech. Pour une prise en charge ailleurs qu’au centre de Casablanca, voyez la [location de voiture à Bouskoura](route:bouskoura), la [location de voiture à Mohammedia](route:mohammedia) ou la [location de voiture au Maârif](route:maarif).',
+          },
         ],
       },
       {

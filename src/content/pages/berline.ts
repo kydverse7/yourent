@@ -4,7 +4,7 @@ const page: LocalizedPage = {
   fr: {
     metaTitle: 'Location berline Casablanca dès {minPrice} DH/jour | Yourent',
     metaDescription:
-      "Location de berline à Casablanca : Toyota Corolla hybride, Audi A3, Golf 8, Mercedes CLA, Classe C et Classe E, de {minPrice} à {maxPrice} DH/jour. Livraison gratuite.",
+      "Location de berline à Casablanca : Corolla hybride, Audi A3, Golf 8, Mercedes CLA, Classe C et E, de {minPrice} à {maxPrice} DH/jour. Livraison gratuite.",
     eyebrow: 'Berlines',
     h1: 'Location de berline à Casablanca : Mercedes, Audi A3, Toyota Corolla',
     intro:

@@ -1,7 +1,7 @@
 import type { PageContent } from '../../types';
 
 const page: PageContent = {
-  metaTitle: 'كراء السيارات الفاخرة في الدار البيضاء | Yourent',
+  metaTitle: 'تأجير السيارات الفاخرة في الدار البيضاء | Yourent',
   metaDescription:
     'تأجير السيارات الفاخرة في الدار البيضاء: Range Rover وPorsche Macan وMercedes من {minPrice} درهم في اليوم، توصيل مجاني إلى المطار وتأمين ضد جميع المخاطر.',
   eyebrow: 'سيارات فاخرة',
@@ -45,7 +45,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'الأسعار أسفله هي الأسعار اليومية لمدة كراء من 5 إلى 10 أيام. بعد 10 أيام، ينخفض السعر تلقائيًا في معظمها، لكن موسم الذروة قد يعلّق هذا التخفيض. وكل سيارات هذه المجموعة بعلبة سرعات أوتوماتيكية؛ وتجمع صفحة [كراء سيارة أوتوماتيك](route:automatique) باقي الطرازات الأوتوماتيكية في الأسطول.',
+          text: 'الأسعار أسفله هي الأسعار اليومية لمدة كراء من 5 إلى 10 أيام. بعد 10 أيام، ينخفض السعر تلقائيًا في معظمها. وكل سيارات هذه المجموعة بعلبة سرعات أوتوماتيكية؛ وتجمع صفحة [كراء سيارة أوتوماتيك](route:automatique) باقي الطرازات الأوتوماتيكية في الأسطول.',
         },
         { type: 'pricing' },
       ],
@@ -101,6 +101,32 @@ const page: PageContent = {
       ],
     },
     {
+      h2: 'شروط كراء سيارة فاخرة: السن والرخصة والضمان',
+      blocks: [
+        {
+          type: 'p',
+          text: 'يجب ألا يقل عمرك عن 21 سنة، وأن تكون رخصة سياقتك قد مضى عليها أكثر من سنتين. أحضر أيضًا وثيقة هوية سارية (البطاقة الوطنية CIN أو جواز السفر) وإثبات السكن. ويمكن للسياح الأجانب تقديم رخصة السياقة الدولية. ويُترك الضمان عند الانطلاق بشيك أو نقدًا أو ببصمة البطاقة البنكية، ويُرد إليك إذا عادت السيارة في حالة جيدة. ويتوقف مبلغه على الطراز:',
+        },
+        {
+          type: 'table',
+          head: ['الطراز', 'الضمان ابتداءً من'],
+          rows: [
+            ['[Mercedes CLA](/catalogue/mercedes-cla)', '{caution:mercedes-cla}'],
+            ['[Volkswagen Touareg](/catalogue/volkswagen-touareg)', '{caution:volkswagen-touareg}'],
+            ['[Mercedes C 220](/catalogue/mercedes-c-220)', '{caution:mercedes-c-220}'],
+            ['[Range Rover Evoque](/catalogue/range-rover-evoque)', '{caution:range-rover-evoque}'],
+            ['[Mercedes E 220](/catalogue/mercedes-e-220)', '{caution:mercedes-e-220}'],
+            ['[Porsche Macan](/catalogue/porsche-macan)', '{caution:porsche-macan}'],
+            ['[Range Rover Sport](/catalogue/range-rover-sport)', '{caution:range-rover-sport}'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'يؤكد لك الفريق مبلغ الضمان قبل الانطلاق. وتجد باقي القواعد في [شروط كراء السيارات](route:conditions).',
+        },
+      ],
+    },
+    {
       h2: 'السيارات الفاخرة المتوفرة',
       blocks: [{ type: 'vehicles' }],
     },
@@ -120,7 +146,7 @@ const page: PageContent = {
     },
     {
       q: 'كم يبلغ الضمان لكراء سيارة فاخرة؟',
-      a: 'تقدّمه عند الانطلاق، بشيك أو نقدًا أو ببصمة البطاقة البنكية. يختلف مبلغه حسب السيارة، لذا يبلغك به الفريق عند التأكيد، ثم تسترجعه إذا رجعت السيارة سليمة.',
+      a: 'يختلف حسب الطراز، ويبيّن جدول الضمانات أعلاه مبلغ كل طراز: فمثلًا ابتداءً من {caution:mercedes-cla} لسيارة Mercedes CLA، وابتداءً من {caution:range-rover-sport} لسيارة Range Rover Sport. تقدّمه عند الانطلاق بشيك أو نقدًا أو ببصمة البطاقة البنكية، ثم تسترجعه إذا رجعت السيارة سليمة.',
     },
     {
       q: 'هل السيارات الفاخرة مؤمَّنة؟',

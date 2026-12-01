@@ -38,7 +38,7 @@ const page: PageContent = {
         },
         {
           type: 'p',
-          text: 'Not every prestige model gets cheaper after 10 days. So before you choose, look at the "Over 10 days" column of the table: that is the figure to work from for a month. In high season this reduction can be suspended, so have it confirmed for your dates.',
+          text: 'Not every prestige model gets cheaper after 10 days. So before you choose, look at the "Over 10 days" column of the table: that is the figure to work from for a month. Have the rate confirmed for your dates.',
         },
       ],
     },
@@ -155,6 +155,10 @@ const page: PageContent = {
     {
       q: 'Is mileage limited on a long rental?',
       a: 'Included mileage is not published on the site. The team tells you on WhatsApp before you book.',
+    },
+    {
+      q: "Who pays for servicing and oil changes on a monthly rental?",
+      a: "The agency does. On monthly and long-term rentals, servicing and oil changes are taken care of by the agency.",
     },
   ],
   related: ['luxe', 'longue-duree', 'suv-luxe', 'mre', 'tarifs', 'mercedes'],

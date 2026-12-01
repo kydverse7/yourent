@@ -4,7 +4,7 @@ const page: LocalizedPage = {
   fr: {
     metaTitle: 'Agence de location de voiture à Casablanca, 4,8/5 | Yourent',
     metaDescription:
-      'Yourent, agence de location de voiture à Casablanca : {vehicleCount} véhicules, {modelCount} modèles dès {fleetMin} DH par jour, note Google 4,8 sur 173 avis, livraison gratuite.',
+      'Yourent, agence de location à Casablanca : {vehicleCount} véhicules, {modelCount} modèles dès {fleetMin} DH par jour, note Google 4,8 sur 173 avis, livraison gratuite.',
     eyebrow: 'À propos',
     h1: 'Agence de location de voiture à Casablanca : qui est Yourent',
     intro:

@@ -14,7 +14,7 @@ import { getVehicleDisplayPrice, resolveVehiclePricing, toModelSlug, type Search
 import { findBusyVehicleIds } from '@/services/vehicleAvailabilityService';
 import { formatAmount, formatPrice } from '@/lib/format';
 import { BUSINESS } from '@/lib/site';
-import { EurHint, plainText, SeoFaq, SeoSections, VehicleCards, type TextTokens } from '../../../_components/seo/SeoBlocks';
+import { plainText, RichText, SeoFaq, SeoSections, VehicleCards, type TextTokens } from '../../../_components/seo/SeoBlocks';
 import { SEO_LABELS } from '../../../_components/seo/seoLabels';
 import { RatingLink } from '../../../_components/ui/actions';
 import { Breadcrumbs, CtaBand, InlineCta, RelatedCards } from '../../../_components/ui/PageParts';
@@ -108,7 +108,6 @@ function toFleetModel(modelSlug: string, units: VehicleModelRow[], countDispo: n
     boites: [...new Set(units.map((unit) => unit.boite).filter(Boolean))],
     places: units[0].places ?? 0,
     minTarif: positiveMin(variants.map((variant) => variant.tarifJour)),
-    highSeason: false,
     minTarifLong: positiveMin(variants.map((variant) => variant.tarifJour10Plus || variant.tarifJour)),
     minCaution: positiveMin(units.map((unit) => Number(unit.cautionDefaut ?? 0))),
     count: units.length,
@@ -153,6 +152,34 @@ const BRAND_PAGES: { prefix: string; key: SeoRouteKey; label: string }[] = [
   { prefix: 'volkswagen', key: 'volkswagen', label: 'Volkswagen' },
   { prefix: 'audi', key: 'audi', label: 'Audi' },
 ];
+
+/**
+ * Liens contextuels posés dans la phrase d'intro (`model.intro`) : page aéroport et livraison à Marrakech.
+ * Seule la première occurrence est liée. Expression introuvable ou page absente dans la langue :
+ * le texte reste tel quel (pas de page « livraison à Marrakech » en arabe).
+ */
+const INTRO_LINKS: Record<Locale, { phrase: string; key: SeoRouteKey }[]> = {
+  fr: [
+    { phrase: 'l’aéroport Mohammed V', key: 'aeroport' },
+    { phrase: 'Marrakech', key: 'livraison-marrakech' },
+  ],
+  en: [
+    { phrase: 'Mohammed V airport', key: 'aeroport' },
+    { phrase: 'Marrakech', key: 'livraison-marrakech' },
+  ],
+  ar: [{ phrase: 'مطار محمد الخامس', key: 'aeroport' }],
+};
+
+/** Ajoute les liens au gabarit de l'intro, avant d'y placer le nom du modèle : le nom ne peut pas être lié. */
+function linkIntro(template: string, locale: Locale): string {
+  let text = template;
+  for (const { phrase, key } of INTRO_LINKS[locale]) {
+    const index = text.indexOf(phrase);
+    if (index === -1 || !getRoutePath(key, locale)) continue;
+    text = `${text.slice(0, index)}[${phrase}](route:${key})${text.slice(index + phrase.length)}`;
+  }
+  return text;
+}
 
 /** Métadonnées communes : la canonical reste toujours la fiche, sans paramètres. */
 export async function modelMetadata(locale: Locale, slug: string, noindex: boolean): Promise<Metadata> {
@@ -249,6 +276,7 @@ export async function VehicleModelContent({
     vehicleCount: stats.vehicleCount,
     modelCount: stats.modelCount,
     prices: Object.fromEntries(fleetModels.map((fleetModel) => [fleetModel.slug, fleetModel.minTarif])),
+    locale,
   };
   const faq = (copy?.faq ?? []).map((item) => ({
     q: plainText(item.q, tokens),
@@ -345,7 +373,13 @@ export async function VehicleModelContent({
         intro={
           minTarif > 0 ? (
             <p className="t-body prose-col">
-              {tr(locale, 'model.intro').replace('{name}', name).replace('{price}', formatAmount(minTarif, locale))}
+              <RichText
+                text={linkIntro(tr(locale, 'model.intro'), locale)
+                  .replace('{name}', name)
+                  .replace('{price}', formatAmount(minTarif, locale))}
+                locale={locale}
+                tokens={tokens}
+              />
             </p>
           ) : undefined
         }
@@ -374,7 +408,6 @@ export async function VehicleModelContent({
                     <td className="py-3.5 text-end font-semibold text-cream">
                       <bdi>{formatPrice(minTarif, locale)}</bdi>
                       {labels.perDay}
-                      <EurHint mad={minTarif} locale={locale} />
                     </td>
                   </tr>
                   <tr>
@@ -382,7 +415,6 @@ export async function VehicleModelContent({
                     <td className="py-3.5 text-end font-semibold text-cream">
                       <bdi>{formatPrice(longRate, locale)}</bdi>
                       {labels.perDay}
-                      <EurHint mad={longRate} locale={locale} />
                     </td>
                   </tr>
                   <tr>

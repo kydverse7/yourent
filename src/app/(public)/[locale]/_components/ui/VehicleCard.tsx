@@ -3,7 +3,6 @@ import Link from '@/lib/i18n/LocaleLink';
 import { formatPrice } from '@/lib/format';
 import { t as tr, type Locale } from '@/lib/i18n/translations';
 import type { FleetModel } from '@/lib/seo/fleet';
-import { formatEurApprox } from '@/lib/site';
 import { categoryLabel, fuelLabel, gearLabel } from '../../catalogue/_lib/specLabels';
 import type { PhotoSet } from '../home/showcaseData';
 import { CinemaPhoto } from './CinemaPhoto';
@@ -80,7 +79,6 @@ export function VehicleCard({
   const name = `${vehicle.marque} ${vehicle.modele}`;
   const target = href ?? `/catalogue/${vehicle.slug}`;
   const category = categoryLabel(t, vehicle.categorie);
-  const eur = formatEurApprox(vehicle.minTarif, locale);
   const gear = (vehicle.boites ?? []).map((boite) => gearLabel(t, boite)).filter(Boolean).join(' / ');
   const specs = [
     vehicle.places ? t('ui.seats').replace('{count}', String(vehicle.places)) : '',
@@ -146,7 +144,6 @@ export function VehicleCard({
               </bdi>
               <span className="text-sm text-cream-muted">{t('ui.perDay')}</span>
             </span>
-            {eur && <span className="block text-sm text-cream-faint">{eur}</span>}
           </p>
         )}
 

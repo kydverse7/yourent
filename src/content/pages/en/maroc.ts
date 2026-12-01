@@ -116,7 +116,7 @@ const page: PageContent = {
         },
         {
           type: 'p',
-          text: '**A long-term rental** fits a tour of several weeks or a summer back home, because the daily rate drops after 10 days on most models. High season can suspend this reduction, so check with the team. For a stay counted in months, see our [long-term car rental](route:longue-duree) page; if you live abroad and are coming home, see [car rental for Moroccans living abroad](route:mre).',
+          text: '**A long-term rental** fits a tour of several weeks or a summer back home, because the daily rate drops after 10 days on most models. Check the rate for your dates with the team. For a stay counted in months, see our [long-term car rental](route:longue-duree) page; if you live abroad and are coming home, see [car rental for Moroccans living abroad](route:mre).',
         },
       ],
     },

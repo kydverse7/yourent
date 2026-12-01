@@ -4,7 +4,7 @@ const page: LocalizedPage = {
   fr: {
     metaTitle: 'Prix location voiture Casablanca dès {fleetMin} DH | Yourent',
     metaDescription:
-      'Prix location voiture Casablanca dès {fleetMin} DH par jour, tarif réduit après 10 jours, livraison gratuite en ville et à l’aéroport Mohammed V. Grille par modèle.',
+      'Prix location voiture Casablanca dès {fleetMin} DH par jour, caution par modèle, livraison gratuite en ville et à l’aéroport Mohammed V. Grille complète.',
     eyebrow: 'Tarifs',
     h1: 'Prix de la location de voiture à Casablanca : tarifs par modèle',
     intro:

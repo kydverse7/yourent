@@ -39,7 +39,7 @@ const page: LocalizedPage = {
           },
           {
             type: 'p',
-            text: "Tous les modèles de prestige ne baissent pas après 10 jours. Avant de choisir, regardez donc la colonne « Plus de 10 jours » du tableau : c'est elle qui sert de base pour un mois. En haute saison, cette réduction peut être suspendue ; faites-la confirmer pour vos dates.",
+            text: "Tous les modèles de prestige ne baissent pas après 10 jours. Avant de choisir, regardez donc la colonne « Plus de 10 jours » du tableau : c'est elle qui sert de base pour un mois. Faites confirmer ce tarif pour vos dates.",
           },
         ],
       },
@@ -156,6 +156,10 @@ const page: LocalizedPage = {
       {
         q: 'Le kilométrage est-il limité sur une longue durée ?',
         a: "Le kilométrage inclus n'est pas publié sur le site. L'équipe vous le précise sur WhatsApp avant la réservation.",
+      },
+      {
+        q: "L'entretien et la vidange sont-ils à ma charge sur une location au mois ?",
+        a: "Non. Pour la location au mois et la longue durée, l'entretien et la vidange sont pris en charge par l'agence.",
       },
     ],
     related: ['luxe', 'longue-duree', 'suv-luxe', 'mre', 'tarifs', 'mercedes'],

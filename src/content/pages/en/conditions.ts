@@ -41,7 +41,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'You rent for 5 days or more. Beyond 10 days, the daily rate falls automatically on most models, although high season can suspend this. The included mileage is not on the site, so the team gives it on WhatsApp before you book. Delivery takes place at your hotel, at Mohammed V airport or at your address in Casablanca, free of charge, from 8 am to 10 pm, every day. Outside the city, delivery is also free in Marrakech and at Marrakech-Menara airport ([car rental in Marrakech](route:livraison-marrakech)), and Mohammedia is possible for a small extra charge. The place where you return the car is agreed with the team on WhatsApp before you confirm.',
+          text: 'You rent for 5 days or more. Beyond 10 days, the daily rate falls automatically on most models. The included mileage is not on the site, so the team gives it on WhatsApp before you book. Delivery takes place at your hotel, at Mohammed V airport or at your address in Casablanca, free of charge, from 8 am to 10 pm, every day. Outside the city, delivery is also free in Marrakech and at Marrakech-Menara airport ([car rental in Marrakech](route:livraison-marrakech)), and Mohammedia is possible for a small extra charge. The place where you return the car is agreed with the team on WhatsApp before you confirm.',
         },
       ],
     },

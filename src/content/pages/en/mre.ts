@@ -42,12 +42,12 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'A stay back home often lasts several weeks. At Yourent, the minimum rental is 5 days and, on most models, a lower rate applies automatically after 10 days, with no code. The "Over 10 days" column in the list below gives each model\'s daily price for a long rental. On a Dacia Duster, for example, the rate goes from {price:dacia-duster} MAD per day to a lower price after 10 days. In high season, however, ask the team to confirm this rate for your dates.',
+          text: 'A stay back home often lasts several weeks. At Yourent, the minimum rental is 5 days and, on most models, a lower rate applies automatically after 10 days, with no code. The "Over 10 days" column in the list below gives each model\'s daily price for a long rental. On a Dacia Duster, for example, the rate goes from {price:dacia-duster} MAD per day to a lower price after 10 days. Ask the team to confirm this rate for your dates.',
         },
         { type: 'pricing' },
         {
           type: 'p',
-          text: 'For a stay of over a month, see also the [long-term car rental](route:longue-duree) page. Availability in high season depends on bookings already made, so the earlier you ask, the wider the choice.',
+          text: 'For a stay of over a month, see also the [long-term car rental](route:longue-duree) page. In summer and around the holidays, demand is strong and availability depends on bookings already made, so the earlier you ask, the wider the choice.',
         },
       ],
     },
@@ -106,7 +106,7 @@ const page: PageContent = {
       a: 'Yes, the minimum rental is 5 days and no maximum is shown. For several weeks, write to the team with your dates to confirm availability.',
     },
   ],
-  related: ['aeroport', 'longue-duree', 'tarifs', 'suv', 'conditions'],
+  related: ['aeroport', 'longue-duree', 'livraison-marrakech', 'europe', 'tarifs', 'suv', 'conditions'],
 };
 
 export default page;

@@ -66,6 +66,26 @@ const page: LocalizedPage = {
           },
         ],
       },
+      {
+        h2: "Conditions pour louer une Porsche : âge, permis, caution",
+        blocks: [
+          {
+            type: "table",
+            head: ["Condition", "Pour le Porsche Macan"],
+            rows: [
+              ["Âge minimum", "21 ans"],
+              ["Permis", "Permis de plus de 2 ans (permis international accepté pour les touristes étrangers)"],
+              ["Documents", "CIN ou passeport, justificatif de domicile"],
+              ["Caution", "À partir de {caution:porsche-macan}, par chèque, en espèces ou par empreinte de carte, rendue quand la voiture revient en bon état"],
+              ["Durée", "5 jours minimum"],
+            ],
+          },
+          {
+            type: "p",
+            text: "L'équipe confirme le montant de la caution avant le départ. Le détail des règles figure dans nos [conditions de location de voiture](route:conditions).",
+          },
+        ],
+      },
     ],
     faq: [
       {
@@ -82,7 +102,7 @@ const page: LocalizedPage = {
       },
       {
         q: "Quelle caution faut-il pour le Macan ?",
-        a: "Le montant dépend du véhicule et figure dans le tableau des tarifs ci-dessus. Il se règle au départ par chèque, en espèces ou par empreinte de carte, puis il revient au client quand la voiture rentre en bon état.",
+        a: "La caution du Macan est à partir de {caution:porsche-macan}, comme l'indique le tableau des conditions ci-dessus. Elle se règle au départ par chèque, en espèces ou par empreinte de carte, puis elle revient au client quand la voiture rentre en bon état.",
       },
       {
         q: "Quelles conditions pour louer une Porsche à Casablanca ?",

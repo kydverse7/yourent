@@ -141,7 +141,7 @@ const page: PageContent = {
         { type: 'pricing' },
         {
           type: 'p',
-          text: "The table gives each model's daily rate for 5 to 10 days, then the rate after 10 days, which is lower on most models unless high season suspends it. Comprehensive insurance with an excess is included on every car. The daily rate does not cover:",
+          text: "The table gives each model's daily rate for 5 to 10 days, then the rate after 10 days, which is lower on most models. Comprehensive insurance with an excess is included on every car. The daily rate does not cover:",
         },
         {
           type: 'list',

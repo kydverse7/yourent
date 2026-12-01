@@ -1,12 +1,14 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ArrowRight } from 'lucide-react';
 import { ARTICLES, findArticle } from '@/content/blog';
 import { loadPageContent } from '@/content/pages';
+import Link from '@/lib/i18n/LocaleLink';
 import { getFleetModels, getFleetStats } from '@/lib/seo/fleet';
 import { t as tr } from '@/lib/i18n/translations';
 import { BUSINESS_ID, breadcrumbNode, businessNode, faqNode, jsonLdString, WEBSITE_ID, websiteNode } from '@/lib/seo/jsonLd';
 import { buildMetadata } from '@/lib/seo/metadata';
-import type { SeoRouteKey } from '@/lib/seo/routes';
+import { getRoutePath, type SeoRouteKey } from '@/lib/seo/routes';
 import { absoluteUrl } from '@/lib/site';
 import {
   plainText,
@@ -29,6 +31,35 @@ export const dynamicParams = false;
 
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ locale: 'fr', slug: article.slug }));
+}
+
+/* ── Bloc « Pages utiles » : 2 ou 3 pages commerciales et le guide pilier ── */
+
+const PILLAR_SLUG = 'louer-voiture-casablanca-guide';
+const PILLAR_LABEL = 'Le guide complet pour louer une voiture à Casablanca';
+/** Pages d'information : elles restent dans « À voir aussi », en bas de l'article. */
+const INFO_PAGES = new Set<SeoRouteKey>(['tarifs', 'conditions', 'faq', 'a-propos', 'contact', 'agence-vs-international']);
+/** Pages commerciales proposées quand l'article en cite moins de deux. */
+const FALLBACK_PAGES: SeoRouteKey[] = ['aeroport', 'luxe'];
+
+/** Les pages commerciales citées par l'article (trois au plus), complétées si besoin. */
+function pickUsefulPages(related: SeoRouteKey[]): SeoRouteKey[] {
+  const keys = related.filter((key) => !INFO_PAGES.has(key) && getRoutePath(key, 'fr')).slice(0, 3);
+  for (const key of FALLBACK_PAGES) {
+    if (keys.length < 2 && !keys.includes(key)) keys.push(key);
+  }
+  return keys;
+}
+
+/** Libellé court de chaque page (celui du fil d'Ariane) ; une page sans contenu est écartée. */
+async function withLabels(keys: SeoRouteKey[]): Promise<{ key: SeoRouteKey; label: string }[]> {
+  const items = await Promise.all(
+    keys.map(async (key) => {
+      const content = (await loadPageContent(key))?.fr;
+      return content ? { key, label: content.breadcrumb } : null;
+    }),
+  );
+  return items.filter((item): item is { key: SeoRouteKey; label: string } => item !== null);
 }
 
 async function getTokens(): Promise<TextTokens> {
@@ -64,15 +95,24 @@ export default async function ArticlePage({ params }: Props) {
 
   const labels = SEO_LABELS.fr;
   const path = `/blog/${article.slug}`;
-  const [tokens, stats] = await Promise.all([getTokens(), getFleetStats()]);
-  const related = (
-    await Promise.all(
-      article.related.map(async (key) => {
-        const content = (await loadPageContent(key))?.fr;
-        return content ? { key, label: content.breadcrumb } : null;
-      }),
-    )
-  ).filter((item): item is { key: SeoRouteKey; label: string } => item !== null);
+  const usefulKeys = pickUsefulPages(article.related);
+  const [tokens, stats, useful, related] = await Promise.all([
+    getTokens(),
+    getFleetStats(),
+    withLabels(usefulKeys),
+    // « À voir aussi » : le reste des pages liées, sans répéter les pages utiles.
+    withLabels(article.related.filter((key) => !usefulKeys.includes(key))),
+  ]);
+  const usefulLinks = [
+    ...useful.flatMap(({ key, label }) => {
+      const href = getRoutePath(key, 'fr');
+      return href ? [{ href, label }] : [];
+    }),
+    ...(useful.length < 3 ? [{ href: '/catalogue', label: tr('fr', 'footer.link.catalogue') }] : []),
+    ...(article.slug !== PILLAR_SLUG && findArticle(PILLAR_SLUG)
+      ? [{ href: `/blog/${PILLAR_SLUG}`, label: PILLAR_LABEL }]
+      : []),
+  ];
 
   const faq = article.faq.map((item) => ({ q: plainText(item.q, tokens), a: plainText(item.a, tokens) }));
   const jsonLd = jsonLdString([
@@ -106,8 +146,8 @@ export default async function ArticlePage({ params }: Props) {
 
   const updated = formatArticleDate(article.dateModified);
   const minutes = readingMinutes(article);
-  // « À lire aussi » : trois autres articles, les plus récemment mis à jour.
-  const further = ARTICLES.filter((other) => other.slug !== article.slug)
+  // « À lire aussi » : trois autres articles, les plus récemment mis à jour (le guide pilier est déjà dans les pages utiles).
+  const further = ARTICLES.filter((other) => other.slug !== article.slug && other.slug !== PILLAR_SLUG)
     .sort((a, b) => b.dateModified.localeCompare(a.dateModified))
     .slice(0, 3);
 
@@ -147,6 +187,29 @@ export default async function ArticlePage({ params }: Props) {
               vehicles={[]}
               inlineCta={<InlineCta locale="fr" />}
             />
+            {usefulLinks.length > 0 && (
+              <aside aria-labelledby="pages-utiles" className="card px-5 py-4 sm:px-6">
+                <h2 id="pages-utiles" className="t-h3">
+                  Pages utiles
+                </h2>
+                <ul className="mt-2 divide-y divide-white/[0.06]">
+                  {usefulLinks.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="group flex min-h-11 items-center justify-between gap-3 py-2.5 font-medium text-cream transition-colors hover:text-gold"
+                      >
+                        <span className="min-w-0">{link.label}</span>
+                        <ArrowRight
+                          className="h-4 w-4 shrink-0 text-gold transition-transform group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            )}
             <div className="cv-auto">
               <SeoFaq locale="fr" items={article.faq} tokens={tokens} />
             </div>

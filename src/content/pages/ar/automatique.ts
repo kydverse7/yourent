@@ -1,9 +1,9 @@
 import type { PageContent } from '../../types';
 
 const page: PageContent = {
-  metaTitle: 'كراء سيارة أوتوماتيك في الدار البيضاء | Yourent',
+  metaTitle: 'تأجير سيارة أوتوماتيك في الدار البيضاء | Yourent',
   metaDescription:
-    'كراء سيارة أوتوماتيك في الدار البيضاء من {minPrice} درهم في اليوم: Fiat 500 Cabriolet وCorolla وGolf 8 وSUV وسيارات فاخرة. توصيل مجاني والتأمين مشمول.',
+    'تأجير سيارة أوتوماتيك في الدار البيضاء من {minPrice} درهم في اليوم: Fiat 500 Cabriolet وCorolla وGolf 8 وSUV وسيارات فاخرة. توصيل مجاني والتأمين مشمول.',
   eyebrow: 'علبة سرعات أوتوماتيكية',
   h1: 'كراء سيارة أوتوماتيك في الدار البيضاء',
   intro:

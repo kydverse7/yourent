@@ -8,7 +8,7 @@ const article: Article = {
   intro: `Louer une voiture au mois à Casablanca revient à prolonger une location classique : vous payez un tarif par jour, multiplié par le nombre de jours. Chez Yourent, ce tarif baisse automatiquement au-delà de 10 jours sur la plupart des modèles, et l'équipe confirme le total sur WhatsApp selon le modèle et la période. Voici comment estimer votre budget, quel véhicule choisir pour plusieurs semaines et ce qu'il faut faire préciser avant de vous engager.`,
   excerpt: `Comment se calcule une location de voiture au mois à Casablanca, à qui elle convient, quel modèle choisir pour plusieurs semaines et les points à faire préciser avant de réserver.`,
   datePublished: '2026-11-26',
-  dateModified: '2026-11-26',
+  dateModified: '2026-12-01',
   sections: [
     {
       h2: `Location au mois, longue durée, LLD : de quoi parle-t-on ?`,
@@ -61,7 +61,7 @@ const article: Article = {
         },
         {
           type: 'p',
-          text: `Deux réserves. En haute saison, le tarif réduit peut être suspendu : faites-le confirmer pour vos dates. Et le total exact dépend du modèle et de la période : écrivez à l'équipe sur WhatsApp avec le véhicule, la date de début et la durée, elle vous répond avec le montant et la caution.`,
+          text: `Deux réserves. Le tarif réduit varie selon le modèle : faites-le confirmer pour vos dates. Et le total exact dépend du modèle et de la période : écrivez à l'équipe sur WhatsApp avec le véhicule, la date de début et la durée, elle vous répond avec le montant et la caution.`,
         },
       ],
     },
@@ -116,7 +116,7 @@ const article: Article = {
           head: [`Question`, `Ce que Yourent indique`],
           rows: [
             [`Quel est le total pour mes dates ?`, `Confirmé par l'équipe selon le modèle et la période`],
-            [`Le tarif réduit s'applique-t-il ?`, `Oui au-delà de 10 jours sur la plupart des modèles, sauf suspension en haute saison`],
+            [`Le tarif réduit s'applique-t-il ?`, `Oui au-delà de 10 jours sur la plupart des modèles ; l'équipe confirme le tarif pour vos dates`],
             [`Quel kilométrage est inclus ?`, `Non publié sur le site : précisé par l'équipe avant la réservation`],
             [`Quelle caution, et sous quelle forme ?`, `Montant selon le véhicule ; chèque, espèces ou empreinte de carte`],
             [`Que couvre l'assurance ?`, `Tous risques avec franchise sur chaque voiture ; montant de la franchise à demander`],

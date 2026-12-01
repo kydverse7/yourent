@@ -40,6 +40,10 @@ const page: LocalizedPage = {
             type: 'p',
             text: "Après un vol tardif, rien n'oblige à rouler le soir même : passez la nuit à Casablanca et faites-vous livrer la voiture à l'hôtel. Cette livraison reste possible tous les jours, entre 8 h et 22 h.",
           },
+          {
+            type: 'p',
+            text: 'Pour une base en dehors du centre, voyez aussi la [location de voiture à Bouskoura](route:bouskoura), la [location de voiture à Mohammedia](route:mohammedia) et la [location de voiture au Maârif](route:maarif), dans le quartier de l’agence. Un premier séjour au Maroc ? Notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide) reprend les étapes, l’article [MRE : réserver sa voiture de location pour l’été](/blog/mre-reserver-voiture-ete) concerne les MRE, et l’article [aéroport Marrakech-Ménara : récupérer sa voiture de location](/blog/aeroport-marrakech-menara-voiture-location) s’adresse à ceux qui atterrissent à Marrakech.',
+          },
         ],
       },
       {
@@ -159,7 +163,7 @@ const page: LocalizedPage = {
         a: "Oui, si ce permis a plus de 2 ans. Le permis international est d'ailleurs accepté pour les touristes étrangers. Prévoyez aussi un passeport et un justificatif de domicile.",
       },
     ],
-    related: ['aeroport', 'marrakech', 'livraison-marrakech', 'longue-duree', 'suv', 'tarifs', 'europe'],
+    related: ['aeroport', 'marrakech', 'livraison-marrakech', 'longue-duree', 'suv', 'tarifs', 'europe', 'mre'],
   },
 };
 

@@ -89,7 +89,7 @@ export const GUIDE_CONTENT: Record<Locale, GuideContent> = {
         {
           key: 'longue-duree',
           title: 'Longue durée et au mois',
-          text: 'Au-delà de 10 jours, le tarif réduit s’applique tout seul sur la plupart des modèles, sauf si la haute saison le suspend. Le prix affiché ici est le plus bas de ce palier.',
+          text: 'Au-delà de 10 jours, le tarif réduit s’applique tout seul sur la plupart des modèles. Le prix affiché ici est le plus bas de ce palier.',
         },
       ],
       outro:
@@ -165,7 +165,7 @@ export const GUIDE_CONTENT: Record<Locale, GuideContent> = {
         {
           key: 'longue-duree',
           title: 'Long-term and monthly rental',
-          text: 'After 10 days, the lower rate applies automatically on most models, unless high season suspends it. The price shown here is the lowest at that level.',
+          text: 'After 10 days, the lower rate applies automatically on most models. The price shown here is the lowest at that level.',
         },
       ],
       outro:
@@ -241,7 +241,7 @@ export const GUIDE_CONTENT: Record<Locale, GuideContent> = {
         {
           key: 'longue-duree',
           title: 'الكراء لمدة طويلة وبالشهر',
-          text: 'بعد 10 أيام، يُطبق السعر المخفض تلقائيًا في معظم الطرازات، ما لم يعلّقه موسم الذروة. والسعر المعروض هنا هو الأدنى في هذه الفئة.',
+          text: 'بعد 10 أيام، يُطبق السعر المخفض تلقائيًا في معظم الطرازات. والسعر المعروض هنا هو الأدنى في هذه الفئة.',
         },
       ],
       outro:

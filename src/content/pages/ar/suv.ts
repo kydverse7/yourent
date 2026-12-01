@@ -1,9 +1,9 @@
 import type { PageContent } from '../../types';
 
 const page: PageContent = {
-  metaTitle: 'كراء سيارات الدفع الرباعي SUV في الدار البيضاء | Yourent',
+  metaTitle: 'تأجير سيارات الدفع الرباعي SUV في الدار البيضاء | Yourent',
   metaDescription:
-    'كراء سيارات الدفع الرباعي في الدار البيضاء: طرازات SUV مثل Duster وT-Roc وTiguan وTouareg وQ3 وMacan، من {minPrice} درهم في اليوم، توصيل مجاني والتأمين مشمول.',
+    'تأجير سيارات الدفع الرباعي في الدار البيضاء: طرازات SUV مثل Duster وT-Roc وTiguan وTouareg وQ3 وMacan، من {minPrice} درهم في اليوم، توصيل مجاني والتأمين مشمول.',
   eyebrow: 'SUV ومساحة أوسع',
   h1: 'كراء سيارات الدفع الرباعي (SUV) في الدار البيضاء',
   intro:

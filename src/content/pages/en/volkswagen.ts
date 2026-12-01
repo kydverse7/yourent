@@ -52,7 +52,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'Rates run from {minPrice} to {maxPrice} MAD per day: T-Roc {price:volkswagen-t-roc} MAD, Golf 8 {price:volkswagen-golf-8} MAD, Tiguan {price:volkswagen-tiguan} MAD, Touareg {price:volkswagen-touareg} MAD. After 10 days, a lower rate applies automatically on most models, unless high season suspends it: the table gives the figure for each Volkswagen. Comprehensive insurance with an excess covers all four.',
+          text: 'Rates run from {minPrice} to {maxPrice} MAD per day: T-Roc {price:volkswagen-t-roc} MAD, Golf 8 {price:volkswagen-golf-8} MAD, Tiguan {price:volkswagen-tiguan} MAD, Touareg {price:volkswagen-touareg} MAD. After 10 days, a lower rate applies automatically on most models: the table gives the figure for each Volkswagen. Comprehensive insurance with an excess covers all four.',
         },
         { type: 'pricing' },
       ],

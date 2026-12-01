@@ -8,7 +8,7 @@ const article: Article = {
   intro: `Combien coûte une location de voiture à Casablanca ? Cela dépend d'abord du modèle et de la durée : chez Yourent, la flotte va de {fleetMin} DH à {maxPrice} DH par jour, pour 5 jours minimum. Un tarif réduit s'applique automatiquement au-delà de 10 jours sur la plupart des modèles. Voici comment lire un devis et ce qui fait monter ou baisser la facture.`,
   excerpt: `Ce qui fait varier le prix d'une location à Casablanca : modèle, durée, boîte, caution, assurance. Avec les tarifs par jour de plusieurs modèles de la flotte Yourent.`,
   datePublished: '2026-11-05',
-  dateModified: '2026-11-26',
+  dateModified: '2026-12-01',
   sections: [
     {
       h2: `Combien coûte une location de voiture à Casablanca ?`,
@@ -35,7 +35,7 @@ const article: Article = {
         },
         {
           type: 'p',
-          text: `La grille complète, avec le tarif au-delà de 10 jours et la caution, figure sur la page [tarifs de location de voiture à Casablanca](route:tarifs). Ces exemples reprennent les tarifs en vigueur, mais ils changent : la page tarifs reste donc la référence.`,
+          text: `La grille complète, avec le tarif au-delà de 10 jours et la caution, figure sur la page [prix de la location de voiture à Casablanca](route:tarifs). Ces exemples reprennent les tarifs en vigueur, mais ils changent : la page tarifs reste donc la référence.`,
         },
       ],
     },
@@ -62,7 +62,7 @@ const article: Article = {
             `**La boîte de vitesses.** Plusieurs modèles sont en boîte automatique, tandis que d'autres sont en manuelle. Une même gamme peut exister dans les deux versions : demandez laquelle est disponible pour vos dates.`,
             `**Le carburant.** Essence, diesel ou hybride. Il ne change pas le tarif de location lui-même, mais il pèse sur le coût d'un long trajet.`,
             `**La durée.** Voir plus haut : minimum de 5 jours, tarif réduit au-delà de 10 jours.`,
-            `**La période.** Les prix affichés sont les tarifs en vigueur, et l'équipe confirme celui qui s'applique à vos dates, surtout en pleine saison. La disponibilité d'un modèle varie aussi avec les dates : la recherche par dates de la page catalogue exclut les véhicules déjà loués.`,
+            `**La période.** Les prix affichés sont les tarifs en vigueur, et l'équipe confirme celui qui s'applique à vos dates. La disponibilité d'un modèle varie aussi avec les dates : la recherche par dates de la page catalogue exclut les véhicules déjà loués.`,
             `**Les options et suppléments.** La livraison ne coûte rien à Casablanca, à l'aéroport Mohammed V, à Marrakech ni à l'aéroport Marrakech-Ménara. À Mohammedia, elle reste possible mais avec un léger supplément.`,
           ],
         },

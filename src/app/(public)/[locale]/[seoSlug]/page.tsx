@@ -56,6 +56,7 @@ function buildTokens(
   selection: FleetModel[],
   models: FleetModel[],
   stats: { minPrice: number; maxPrice: number; vehicleCount: number; modelCount: number },
+  locale: Locale,
 ): TextTokens {
   const prices = selection.map((model) => model.minTarif).filter((price) => price > 0);
   return {
@@ -65,6 +66,9 @@ function buildTokens(
     vehicleCount: stats.vehicleCount,
     modelCount: stats.modelCount,
     prices: Object.fromEntries(models.map((model) => [model.slug, model.minTarif])),
+    longPrices: Object.fromEntries(models.map((model) => [model.slug, model.minTarifLong])),
+    cautions: Object.fromEntries(models.map((model) => [model.slug, model.minCaution])),
+    locale,
   };
 }
 
@@ -74,7 +78,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!page) return {};
 
   const [models, stats] = await Promise.all([getFleetModels(), getFleetStats()]);
-  const tokens = buildTokens(filterFleet(models, page.content.vehicles), models, stats);
+  const tokens = buildTokens(filterFleet(models, page.content.vehicles), models, stats, page.locale);
 
   return buildMetadata({
     locale: page.locale,
@@ -108,7 +112,7 @@ export default async function SeoPage({ params }: Props) {
   ]);
 
   const selection = filterFleet(models, content.vehicles);
-  const tokens = buildTokens(selection, models, stats);
+  const tokens = buildTokens(selection, models, stats, locale);
   const labels = SEO_LABELS[locale];
   const path = `/${seoSlug}`;
   const faq = content.faq.map((item) => ({
@@ -215,7 +219,7 @@ export default async function SeoPage({ params }: Props) {
           </div>
         </div>
       </div>
-      <CtaBand locale={locale} minPrice={stats.minPrice} />
+      <CtaBand locale={locale} minPrice={tokens.minPrice} />
     </>
   );
 }

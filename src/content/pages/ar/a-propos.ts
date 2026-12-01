@@ -1,9 +1,9 @@
 import type { PageContent } from '../../types';
 
 const page: PageContent = {
-  metaTitle: 'وكالة كراء السيارات Yourent في الدار البيضاء | Yourent',
+  metaTitle: 'وكالة تأجير السيارات Yourent في الدار البيضاء | Yourent',
   metaDescription:
-    'وكالة كراء السيارات Yourent في الدار البيضاء: {vehicleCount} سيارة و{modelCount} طرازًا من {fleetMin} درهم في اليوم، تقييم Google 4,8 من 5 (173 تقييمًا)، مفتوحة طوال الأسبوع.',
+    'وكالة تأجير السيارات Yourent في الدار البيضاء: {vehicleCount} سيارة و{modelCount} طرازًا من {fleetMin} درهم في اليوم، تقييم Google 4,8 من 5، مفتوحة طوال الأسبوع.',
   eyebrow: 'من نحن',
   h1: 'وكالة كراء السيارات Yourent في الدار البيضاء',
   intro:

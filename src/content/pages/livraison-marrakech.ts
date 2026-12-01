@@ -95,6 +95,10 @@ const page: LocalizedPage = {
             type: 'p',
             text: "En résumé, la livraison est gratuite à Marrakech et à l'aéroport Ménara comme à Casablanca et à l'aéroport Mohammed V : choisissez simplement l'arrivée qui convient à votre voyage. Dans tous les cas, la location dure au moins 5 jours, et le lieu de restitution se convient avec l'équipe sur WhatsApp.",
           },
+          {
+            type: 'p',
+            text: 'Vous passez d’abord par Casablanca ? Yourent y loue aussi au [Maârif](route:maarif), à [Bouskoura](route:bouskoura), à [Mohammedia](route:mohammedia) et à la [gare Casa Voyageurs](route:casa-voyageurs). Notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide) détaille la réservation, et l’article [MRE : réserver sa voiture de location pour l’été](/blog/mre-reserver-voiture-ete) s’adresse à ceux qui rentrent au pays pour l’été.',
+          },
         ],
       },
       {

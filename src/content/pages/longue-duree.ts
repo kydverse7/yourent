@@ -2,13 +2,13 @@ import type { LocalizedPage } from '../types';
 
 const page: LocalizedPage = {
   fr: {
-    metaTitle: 'Location voiture longue durée Casablanca, au mois | Yourent',
+    metaTitle: 'Location voiture longue durée mensuelle Casablanca | Yourent',
     metaDescription:
-      "Location de voiture longue durée ou mensuelle à Casablanca : tarif par jour réduit après 10 jours sur la plupart des modèles, dès {minPrice} DH/jour.",
+      "Location de voiture longue durée ou mensuelle à Casablanca, 5 jours minimum : tarif « plus de 10 jours » affiché par modèle, dès {minPrice} DH/jour.",
     eyebrow: 'Longue durée',
     h1: 'Location de voiture longue durée à Casablanca, à la semaine ou au mois',
     intro:
-      "Yourent propose la location de voiture longue durée à Casablanca, sur plusieurs semaines ou au mois, à partir de {minPrice} DH par jour. Sur la plupart des modèles, le tarif baisse automatiquement au-delà de 10 jours, et la livraison est gratuite à Casablanca et à l'aéroport Mohammed V. Pour un tarif précis au mois, l'équipe répond sur WhatsApp selon le modèle et les dates.",
+      "Yourent propose la location de voiture longue durée à Casablanca, sur plusieurs semaines ou au mois, à partir de {minPrice} DH par jour. Au-delà de 10 jours, le tableau affiche le tarif de chaque modèle pour une durée longue, et la livraison est gratuite à Casablanca et à l'aéroport Mohammed V. Pour un tarif précis au mois, l'équipe répond sur WhatsApp selon le modèle et les dates.",
     breadcrumb: 'Longue durée',
     vehicles: { sort: 'asc' },
     sections: [
@@ -17,7 +17,7 @@ const page: LocalizedPage = {
         blocks: [
           {
             type: 'p',
-            text: "Chez Yourent, la **location de voiture longue durée** n'est pas une formule à part : c'est la même location, simplement plus longue. Ce n'est donc ni un leasing ni une LLD d'entreprise : vous fixez une date de début et une date de fin, comme pour toute location. La durée minimum reste de 5 jours. Entre 5 et 10 jours, vous payez le tarif par jour du catalogue. Dès 11 jours, un tarif réduit s'applique automatiquement sur la plupart des modèles, sans code ni négociation.",
+            text: "Chez Yourent, la **location de voiture longue durée** n'est pas une formule à part : c'est la même location, simplement plus longue. Ce n'est donc ni un leasing ni une LLD d'entreprise : vous fixez une date de début et une date de fin, comme pour toute location. La durée minimum reste de 5 jours. Entre 5 et 10 jours, vous payez le tarif par jour du catalogue. Dès 11 jours, c'est la colonne « Plus de 10 jours » du tableau qui s'applique. Sur certains modèles, ce tarif peut être identique à celui de 5 à 10 jours : le tableau affiche toujours le tarif réellement appliqué, et nous n'annonçons donc aucune remise qui ne s'y trouverait pas.",
           },
           {
             type: 'p',
@@ -30,12 +30,34 @@ const page: LocalizedPage = {
         blocks: [
           {
             type: 'p',
-            text: "Il n'y a pas de grille mensuelle affichée, car le coût dépend du modèle, de la durée exacte et de la période. Pour estimer, prenez le tarif de la colonne « Plus de 10 jours » du tableau et multipliez-le par le nombre de jours. Par exemple, un Dacia Duster part de {price:dacia-duster} DH par jour sur 5 à 10 jours, et un Volkswagen Tiguan de {price:volkswagen-tiguan} DH. Le tableau montre leur tarif réduit.",
+            text: "Il n'y a pas de grille mensuelle affichée, car le coût dépend du modèle, de la durée exacte et de la période. Pour estimer, prenez le tarif de la colonne « Plus de 10 jours » du tableau et multipliez-le par le nombre de jours. Par exemple, un Dacia Duster part de {price:dacia-duster} DH par jour sur 5 à 10 jours, et un Volkswagen Tiguan de {price:volkswagen-tiguan} DH. Le tableau montre leur tarif au-delà de 10 jours.",
           },
           { type: 'pricing' },
           {
             type: 'p',
             text: "Pour un montant précis, écrivez à l'équipe sur WhatsApp avec le modèle souhaité, la date de début et la durée prévue. Elle vous répond avec le prix, la caution et ce qu'elle peut proposer. Notre article [location de voiture au mois à Casablanca](/blog/location-voiture-au-mois-casablanca) déroule la méthode de calcul et les points à vérifier avant de s'engager sur plusieurs semaines.",
+          },
+        ],
+      },
+      {
+        h2: 'Exemple de location sur 30 jours',
+        blocks: [
+          {
+            type: 'p',
+            text: "Voici ce que donne une location de 30 jours, calculée à partir des tarifs actuels : le tarif par jour de la colonne « Plus de 10 jours » multiplié par 30. Aucune remise n'est ajoutée à ce calcul.",
+          },
+          {
+            type: 'table',
+            head: ['Modèle', 'Tarif par jour au-delà de 10 jours', 'Total pour 30 jours'],
+            rows: [
+              ['[Dacia Duster](/catalogue/dacia-duster)', '{long:dacia-duster}', '{total:30:dacia-duster}'],
+              ['[Toyota Corolla](/catalogue/toyota-corolla)', '{long:toyota-corolla}', '{total:30:toyota-corolla}'],
+              ['[Volkswagen Tiguan](/catalogue/volkswagen-tiguan)', '{long:volkswagen-tiguan}', '{total:30:volkswagen-tiguan}'],
+            ],
+          },
+          {
+            type: 'p',
+            text: "Ces totaux comprennent la livraison gratuite à Casablanca et à l'aéroport ainsi que l'assurance tous risques avec franchise. Le carburant, les péages et la caution (rendue quand la voiture revient en bon état) n'y figurent pas. Pour un montant exact selon vos dates, écrivez à l'équipe sur WhatsApp.",
           },
         ],
       },
@@ -75,6 +97,10 @@ const page: LocalizedPage = {
             type: 'p',
             text: "Il faut avoir au moins 21 ans, une pièce d'identité valide (CIN ou passeport), un permis de plus de 2 ans et un justificatif de domicile. Les visiteurs étrangers peuvent présenter le permis international, comme le précisent nos [conditions de location de voiture](route:conditions).",
           },
+          {
+            type: 'p',
+            text: 'Vous préférez une base hors du centre ? Yourent loue aussi à [Bouskoura](route:bouskoura) et à [Mohammedia](route:mohammedia), où la livraison se confirme avec l’équipe, et au [Maârif](route:maarif), où se trouve l’agence. Pour comparer les budgets, lisez notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide).',
+          },
         ],
       },
       {
@@ -97,8 +123,8 @@ const page: LocalizedPage = {
     ],
     faq: [
       {
-        q: 'À partir de combien de jours la location devient-elle moins chère par jour ?',
-        a: "Dès 11 jours, le tarif réduit s'applique tout seul sur la plupart des modèles. De 5 à 10 jours, vous payez en revanche le tarif standard du modèle.",
+        q: 'À partir de combien de jours le tarif change-t-il ?',
+        a: "Dès 11 jours, c'est le tarif de la colonne « Plus de 10 jours » du tableau qui s'applique. Sur certains modèles, il peut être identique à celui de 5 à 10 jours : le tableau indique toujours le tarif réellement appliqué.",
       },
       {
         q: 'Peut-on louer une voiture au mois à Casablanca ?',
@@ -117,8 +143,16 @@ const page: LocalizedPage = {
         a: "Oui, si la voiture est encore libre après vos dates. Prévenez l'équipe sur WhatsApp avant la date de fin : elle confirme alors la prolongation et le montant.",
       },
       {
-        q: "Faut-il payer toute la location à l'avance ?",
-        a: "La réservation en ligne est une demande, sans paiement. Le règlement se fait ensuite avec l'équipe, qui en précise les modalités à la confirmation sur WhatsApp.",
+        q: "Faut-il payer à l'avance, et quelle caution prévoir ?",
+        a: "La réservation en ligne est une demande, sans paiement : le règlement se fait ensuite avec l'équipe, qui en précise les modalités à la confirmation sur WhatsApp. Comme pour toute location, une caution est demandée au départ, par chèque, en espèces ou par empreinte de carte. Son montant dépend du véhicule et figure par modèle dans le tableau des tarifs ; elle vous est rendue quand la voiture revient en bon état.",
+      },
+      {
+        q: 'Combien coûte une location de 30 jours ?',
+        a: "Comptez le tarif par jour du modèle au-delà de 10 jours multiplié par 30. Par exemple, un [Dacia Duster](/catalogue/dacia-duster) revient à {total:30:dacia-duster} pour 30 jours, sans remise ajoutée. L'équipe confirme le montant exact sur WhatsApp.",
+      },
+      {
+        q: "L'entretien et la vidange sont-ils à ma charge sur une location au mois ?",
+        a: "Non. Pour la location au mois et la longue durée, l'entretien et la vidange sont pris en charge par l'agence : vous n'avez rien à avancer ni à organiser de ce côté-là.",
       },
     ],
     related: ['tarifs', 'economique', 'suv', 'mre', 'conditions', 'aeroport'],

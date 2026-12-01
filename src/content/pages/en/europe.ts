@@ -76,12 +76,12 @@ const page: PageContent = {
       ],
     },
     {
-      h2: 'Dirhams, euros and the deposit: what to budget',
+      h2: 'Dirhams and the deposit: what to budget',
       blocks: [
         { type: 'pricing' },
         {
           type: 'p',
-          text: 'Rates are set in Moroccan dirhams (MAD), and you are billed in that currency, so the euro equivalent shown in the tables is only a guide. Your bank may add its own exchange rate and fees; check with them before you leave.',
+          text: 'Rates are set in Moroccan dirhams (MAD), and you are billed in that currency. Your bank may add its own exchange rate and fees; check with them before you leave.',
         },
         {
           type: 'p',
@@ -127,8 +127,8 @@ const page: PageContent = {
       a: "The driver must be 21 or over, wherever they live. Remember your passport and proof of address as well.",
     },
     {
-      q: 'Are prices shown in euros or pounds?',
-      a: 'No, they are in dirhams, from {minPrice} MAD per day. The tables add a euro equivalent as a guide only, and the team confirms the total for your dates.',
+      q: 'What currency are the prices in?',
+      a: 'Prices are in dirhams, from {minPrice} MAD per day, and the rental is billed in dirhams. The team confirms the total for your dates.',
     },
     {
       q: 'My flight lands late. Will the car be there?',

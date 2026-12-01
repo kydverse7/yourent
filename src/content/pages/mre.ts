@@ -4,7 +4,7 @@ const page: LocalizedPage = {
   fr: {
     metaTitle: 'Location de voiture pour MRE à Casablanca | Yourent',
     metaDescription:
-      'Location de voiture pour MRE à Casablanca : réservation depuis l’étranger, livraison gratuite à l’aéroport, dès {fleetMin} DH par jour, tarif réduit après 10 jours.',
+      'Location de voiture pour MRE à Casablanca : réservation depuis l’étranger, livraison gratuite à l’aéroport, dès {fleetMin} DH par jour, 5 jours minimum.',
     eyebrow: 'MRE',
     h1: 'Location de voiture pour les MRE à Casablanca : réserver depuis l’étranger',
     intro:
@@ -36,6 +36,10 @@ const page: LocalizedPage = {
             type: 'p',
             text: 'La livraison est aussi gratuite dans tout Casablanca, chez la famille comme à l’hôtel. Pour la marche à suivre à l’arrivée, lisez la page [location de voiture à l’aéroport de Casablanca](route:aeroport).',
           },
+          {
+            type: 'p',
+            text: 'Votre famille habite en périphérie ? Voyez la [location de voiture à Bouskoura](route:bouskoura) ou la [location de voiture à Mohammedia](route:mohammedia). Si vous arrivez en train, la page [location de voiture à la gare Casa Voyageurs](route:casa-voyageurs) explique la remise. Pour réserver au bon moment, lisez l’article [MRE : réserver sa voiture de location pour l’été](/blog/mre-reserver-voiture-ete), et notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide) détaille les étapes.',
+          },
         ],
       },
       {
@@ -43,12 +47,12 @@ const page: LocalizedPage = {
         blocks: [
           {
             type: 'p',
-            text: 'Un séjour au pays dure souvent plusieurs semaines. Chez Yourent, la location dure 5 jours minimum et, sur la plupart des modèles, un tarif réduit s’applique automatiquement au-delà de 10 jours, sans code. La colonne « Plus de 10 jours » de la grille ci-dessous donne le prix par jour de chaque modèle pour une longue durée. Sur un Dacia Duster, par exemple, le tarif passe de {price:dacia-duster} DH par jour à un prix plus bas après 10 jours. En pleine saison, ce tarif réduit peut toutefois être suspendu : faites-le confirmer par l’équipe pour vos dates.',
+            text: 'Un séjour au pays dure souvent plusieurs semaines. Chez Yourent, la location dure 5 jours minimum et, sur la plupart des modèles, un tarif réduit s’applique automatiquement au-delà de 10 jours, sans code. La colonne « Plus de 10 jours » de la grille ci-dessous donne le prix par jour de chaque modèle pour une longue durée. Sur un Dacia Duster, par exemple, le tarif passe de {price:dacia-duster} DH par jour à un prix plus bas après 10 jours. Faites confirmer ce tarif par l’équipe pour vos dates.',
           },
           { type: 'pricing' },
           {
             type: 'p',
-            text: 'Pour un séjour de plus d’un mois, la page [location de voiture longue durée à Casablanca](route:longue-duree) répond aux questions. Notez aussi que la disponibilité en pleine saison dépend des réservations déjà prises : plus vous demandez tôt, plus le choix est large.',
+            text: 'Pour un séjour de plus d’un mois, la page [location de voiture longue durée à Casablanca](route:longue-duree) répond aux questions. Notez aussi qu’en été et pendant les fêtes, la demande est forte et la disponibilité dépend des réservations déjà prises : plus vous demandez tôt, plus le choix est large.',
           },
         ],
       },

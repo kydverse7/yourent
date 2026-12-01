@@ -65,6 +65,27 @@ const page: PageContent = {
         { type: 'pricing' },
       ],
     },
+    {
+      h2: 'Requirements to rent a Range Rover: age, licence, deposit',
+      blocks: [
+        {
+          type: 'p',
+          text: 'You must be at least 21, with a licence held for more than 2 years. Bring a valid ID (CIN or passport) and proof of address. Foreign tourists can show an international driving permit. The deposit depends on the model:',
+        },
+        {
+          type: 'table',
+          head: ['Model', 'Deposit from'],
+          rows: [
+            ['[Range Rover Evoque](/catalogue/range-rover-evoque)', '{caution:range-rover-evoque}'],
+            ['[Range Rover Sport](/catalogue/range-rover-sport)', '{caution:range-rover-sport}'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'The deposit is left at pick-up, by cheque, cash or card imprint, and returned when the car comes back in good condition. The details are in the [car rental requirements](route:conditions).',
+        },
+      ],
+    },
   ],
   faq: [
     {
@@ -81,7 +102,7 @@ const page: PageContent = {
     },
     {
       q: 'What deposit should I expect for a Range Rover?',
-      a: 'It varies by model and is paid at pick-up, by cheque, in cash or by card imprint. You get the exact amount at confirmation, then recover the deposit if the car comes back undamaged.',
+      a: 'It starts from {caution:range-rover-evoque} for the Evoque and from {caution:range-rover-sport} for the Sport, as the table above shows. You pay it at pick-up, by cheque, in cash or by card imprint, and recover it if the car comes back undamaged. The team confirms it before pick-up.',
     },
     {
       q: 'Can a Range Rover be delivered to my hotel?',

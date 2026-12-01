@@ -22,7 +22,7 @@ const CATALOGUE_META: Record<Locale, { title: string; description: (minPrice: nu
   fr: {
     title: 'Catalogue location de voitures à Casablanca | Yourent',
     description: (minPrice) =>
-      `Toutes nos voitures à louer à Casablanca dès ${minPrice} DH/jour : citadines, SUV, berlines, Mercedes, Porsche, Range Rover. Disponibilité par dates, réservation en ligne.`,
+      `Voitures à louer à Casablanca dès ${minPrice} DH/jour : citadines, SUV, berlines, Mercedes, Porsche, Range Rover. Disponibilité par dates, réservation en ligne.`,
   },
   en: {
     title: 'Car rental catalogue in Casablanca | Yourent',
@@ -30,9 +30,9 @@ const CATALOGUE_META: Record<Locale, { title: string; description: (minPrice: nu
       `All our cars for rent in Casablanca from ${minPrice} MAD/day: city cars, SUVs, sedans, Mercedes, Porsche, Range Rover. Check availability by date and book online.`,
   },
   ar: {
-    title: 'كتالوج كراء السيارات في الدار البيضاء | Yourent',
+    title: 'كتالوج تأجير السيارات في الدار البيضاء | Yourent',
     description: (minPrice) =>
-      `جميع سياراتنا للكراء في الدار البيضاء ابتداءً من ${minPrice} درهم لليوم: سيارات المدينة والدفع الرباعي والسيدان ومرسيدس وبورش ورينج روفر. تحقق من التوفر واحجز عبر الإنترنت.`,
+      `سياراتنا للكراء في الدار البيضاء ابتداءً من ${minPrice} درهم لليوم: سيارات المدينة وSUV والسيدان ومرسيدس وبورش ورينج روفر. تحقق من التوفر واحجز عبر الإنترنت.`,
   },
 };
 

@@ -47,7 +47,7 @@ const HOME_META: Record<Locale, { title: (minPrice: number) => string; descripti
       `Rent a car in Casablanca from ${minPrice} MAD/day: city cars, SUVs, Mercedes, Porsche. Car hire with free delivery to your hotel or Mohammed V airport.`,
   },
   ar: {
-    title: () => 'كراء وتأجير السيارات في الدار البيضاء بتوصيل مجاني | Yourent',
+    title: () => 'تأجير وكراء السيارات في الدار البيضاء بتوصيل مجاني | Yourent',
     description: (minPrice) =>
       `وكالة تأجير السيارات في الدار البيضاء من ${minPrice} درهم في اليوم: سيارات مدينة وSUV ومرسيدس وبورش، مع توصيل مجاني داخل المدينة وإلى المطار وحجز عبر الإنترنت.`,
   },

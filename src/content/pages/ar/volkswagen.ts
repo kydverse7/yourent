@@ -48,7 +48,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'تتراوح الأسعار بين {minPrice} و{maxPrice} درهم في اليوم: {price:volkswagen-t-roc} درهم لسيارة T-Roc، و{price:volkswagen-golf-8} درهم لسيارة Golf 8، و{price:volkswagen-tiguan} درهم لسيارة Tiguan، و{price:volkswagen-touareg} درهم لسيارة Touareg. ويُطبَّق سعر أقل تلقائيًا بعد 10 أيام، ما لم يعلّقه موسم الذروة. ويغطي تأمين ضد جميع المخاطر مع مبلغ التحمل الطرازات الأربعة.',
+          text: 'تتراوح الأسعار بين {minPrice} و{maxPrice} درهم في اليوم: {price:volkswagen-t-roc} درهم لسيارة T-Roc، و{price:volkswagen-golf-8} درهم لسيارة Golf 8، و{price:volkswagen-tiguan} درهم لسيارة Tiguan، و{price:volkswagen-touareg} درهم لسيارة Touareg. ويُطبَّق سعر أقل تلقائيًا بعد 10 أيام. ويغطي تأمين ضد جميع المخاطر مع مبلغ التحمل الطرازات الأربعة.',
         },
         { type: 'pricing' },
       ],

@@ -15,6 +15,12 @@ import type { SeoRouteKey } from '@/lib/seo/routes';
  *     {vehicleCount} nombre de véhicules publics de toute la flotte
  *     {modelCount}   nombre de modèles de toute la flotte
  *     {price:slug}   tarif par jour d'un modèle, ex. {price:porsche-macan}
+ *   Ces jetons donnent un nombre seul : le texte écrit l'unité après (« {minPrice} DH par jour »).
+ *   Les trois suivants donnent le montant AVEC son unité (« 35 000 DH », « 35,000 MAD », « 35 000 درهم »),
+ *   ou « sur demande » si la donnée manque : ne jamais écrire DH, MAD ou درهم après eux.
+ *     {long:slug}    tarif par jour d'un modèle au-delà de 10 jours (égal à {price:slug} quand aucune réduction ne s'applique)
+ *     {caution:slug} caution la plus basse renseignée pour un modèle : l'écrire « à partir de {caution:slug} »
+ *     {total:N:slug} coût de N jours d'un modèle : N x tarif de 5 à 10 jours si N <= 10, N x tarif au-delà de 10 jours sinon
  */
 export type Block =
   | { type: 'p'; text: string }
@@ -47,7 +53,7 @@ export type PageContent = {
   /** Véhicules concernés par la page. Absent sur les pages sans véhicule. */
   vehicles?: FleetFilter;
   sections: Section[];
-  /** Entre 4 et 6 questions, affichées dans la page et balisées FAQPage. */
+  /** Entre 4 et 9 questions, affichées dans la page et balisées FAQPage (seule la page FAQ en rassemble davantage). */
   faq: FaqItem[];
   /** Pages voisines à proposer en bas de page. */
   related: SeoRouteKey[];

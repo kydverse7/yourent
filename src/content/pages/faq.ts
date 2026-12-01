@@ -4,7 +4,7 @@ const page: LocalizedPage = {
   fr: {
     metaTitle: 'Location de voiture à Casablanca : FAQ complète | Yourent',
     metaDescription:
-      'FAQ sur la location de voiture à Casablanca : prix dès {fleetMin} DH par jour, 21 ans minimum, caution, documents, permis étranger, livraison gratuite, annulation.',
+      'FAQ location de voiture à Casablanca : prix dès {fleetMin} DH par jour, 21 ans minimum, caution, documents, permis étranger, livraison gratuite.',
     eyebrow: 'FAQ',
     h1: 'FAQ location de voiture à Casablanca : vos questions, nos réponses',
     intro:

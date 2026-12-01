@@ -2,7 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { PUBLIC_NOTES_MAX_LENGTH, publicReservationSchema } from '@/lib/validators/reservation.schema';
 import { parseFormPhone } from '@/app/(public)/[locale]/catalogue/[slug]/_lib/phone';
 import { DIAL_CODE_VALUES } from '@/app/(public)/[locale]/catalogue/[slug]/_lib/dialCodes';
-import { formatEurApprox } from '@/lib/site';
+import * as site from '@/lib/site';
+import { translations, type Locale } from '@/lib/i18n/translations';
+import { SEO_LABELS } from '@/app/(public)/[locale]/_components/seo/seoLabels';
+import { GUIDE_CONTENT } from '@/app/(public)/[locale]/_components/landing/guideContent';
 
 const base = {
   vehicleSlug: 'dacia-duster-1',
@@ -75,15 +78,24 @@ describe('parseFormPhone', () => {
   });
 });
 
-describe('formatEurApprox', () => {
-  it('arrondit en français et en anglais', () => {
-    expect(formatEurApprox(300, 'fr')).toBe('≈ 27 €');
-    expect(formatEurApprox(300, 'en')).toBe('≈ 27 €');
+describe('prix publics : dirhams seulement, sans haute saison (décision du gérant)', () => {
+  // « Europe » reste permis (page dédiée) : on vise l'euro et la notion de haute saison.
+  const FORBIDDEN = /€|\beuros?\b|\bEUR\b|haute saison|high season|موسم الذروة|يورو/i;
+  const LOCALES: Locale[] = ['fr', 'en', 'ar'];
+
+  it('aucun libellé public ne mentionne l’euro ni la haute saison', () => {
+    for (const locale of LOCALES) {
+      const texts = [
+        ...Object.values(translations[locale]),
+        ...Object.values(SEO_LABELS[locale]),
+        JSON.stringify(GUIDE_CONTENT[locale]),
+      ];
+      expect(texts.filter((text) => FORBIDDEN.test(text))).toEqual([]);
+    }
   });
 
-  it('n’affiche rien en arabe ni sans montant', () => {
-    expect(formatEurApprox(300, 'ar')).toBeNull();
-    expect(formatEurApprox(0, 'fr')).toBeNull();
+  it('plus de conversion en euros exposée par la configuration du site', () => {
+    expect(Object.keys(site).filter((name) => /^EUR_|Eur[A-Z]/.test(name))).toEqual([]);
   });
 });
 

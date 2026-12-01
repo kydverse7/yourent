@@ -5,7 +5,6 @@ import { formatPrice } from '@/lib/format';
 import { t as tr, type Locale } from '@/lib/i18n/translations';
 import type { FleetModel } from '@/lib/seo/fleet';
 import { getRoutePath, type SeoRouteKey } from '@/lib/seo/routes';
-import { formatEurApprox } from '@/lib/site';
 import type { Block, FaqItem, Section } from '@/content/types';
 import { Faq, RelatedCards } from '../ui/PageParts';
 import { cardFromFleet, VehicleCard } from '../ui/VehicleCard';
@@ -18,16 +17,67 @@ export type TextTokens = {
   vehicleCount: number;
   modelCount: number;
   prices: Record<string, number>;
+  /** Facultatifs : absents des pages qui n'utilisent pas {long:...}, {caution:...} et {total:...}. */
+  longPrices?: Record<string, number>;
+  cautions?: Record<string, number>;
+  /** Langue des montants formatés et du libellé « sur demande » des jetons (français par défaut). */
+  locale?: Locale;
 };
 
+/**
+ * « Sur demande » à la place d'un montant absent (modèle retiré, caution non saisie) : jamais « 0 DH » ni « DH » seul.
+ * Majuscule en début de texte ou de phrase (cellule de tableau), minuscule au milieu d'une phrase.
+ */
+function onRequest(locale: Locale, before: string): string {
+  const label = SEO_LABELS[locale].onRequest;
+  return /(^|[.!?]\s+)$/.test(before) ? label : label.charAt(0).toLocaleLowerCase(locale) + label.slice(1);
+}
+
+/** Montant d'un jeton calculé, unité comprise dans la langue de la page (« 35 000 DH », « 35,000 MAD », « 35 000 درهم »). */
+function priceToken(value: number | undefined, locale: Locale, before: string): string {
+  return value && value > 0 ? formatPrice(value, locale) : onRequest(locale, before);
+}
+
+/**
+ * Unité écrite dans le contenu après un {price:slug} (« DH par jour », « MAD/day », « درهم في اليوم ») :
+ * retirée avec le jeton quand le tarif manque, pour ne pas laisser l'unité seule.
+ */
+const PRICE_UNIT_AFTER = /((?:[ \u00a0]*(?:DH|MAD|درهم[\u064bا]*)(?:\/(?:jour|day|يوم)| par jour| per day| في اليوم)?)?)/.source;
+
+/**
+ * Jetons calculés depuis la base, en plus des tarifs bruts. Ils portent leur unité : le contenu n'écrit
+ * pas « DH », « MAD » ni « درهم » après eux.
+ *   {long:slug}      tarif par jour au-delà de 10 jours d'un modèle (égal au tarif de 5 à 10 jours si le tarif réduit est suspendu)
+ *   {caution:slug}   caution la plus basse renseignée pour le modèle
+ *   {total:N:slug}   coût de N jours : N x tarif de 5 à 10 jours si N <= 10, N x tarif au-delà de 10 jours sinon
+ * Les jetons historiques ({price:slug}, {minPrice}...) restent des nombres seuls, suivis de l'unité dans le contenu.
+ */
 export function resolveTokens(text: string, tokens: TextTokens): string {
+  const locale = tokens.locale ?? 'fr';
   return text
+    .replace(/\{long:([a-z0-9-]+)\}/g, (_, slug: string, offset: number, whole: string) =>
+      priceToken(tokens.longPrices?.[slug] || tokens.prices[slug], locale, whole.slice(0, offset)),
+    )
+    .replace(/\{caution:([a-z0-9-]+)\}/g, (_, slug: string, offset: number, whole: string) =>
+      priceToken(tokens.cautions?.[slug], locale, whole.slice(0, offset)),
+    )
+    .replace(/\{total:(\d+):([a-z0-9-]+)\}/g, (_, days: string, slug: string, offset: number, whole: string) => {
+      const count = Number(days);
+      const daily = count > 10 ? tokens.longPrices?.[slug] || tokens.prices[slug] : tokens.prices[slug];
+      return priceToken(daily ? daily * count : undefined, locale, whole.slice(0, offset));
+    })
     .replace(/\{minPrice\}/g, String(tokens.minPrice))
     .replace(/\{maxPrice\}/g, String(tokens.maxPrice))
     .replace(/\{fleetMin\}/g, String(tokens.fleetMin))
     .replace(/\{vehicleCount\}/g, String(tokens.vehicleCount))
     .replace(/\{modelCount\}/g, String(tokens.modelCount))
-    .replace(/\{price:([a-z0-9-]+)\}/g, (_, slug: string) => String(tokens.prices[slug] ?? ''));
+    .replace(
+      new RegExp(`\\{price:([a-z0-9-]+)\\}${PRICE_UNIT_AFTER}`, 'g'),
+      (_, slug: string, unit: string, offset: number, whole: string) => {
+        const value = tokens.prices[slug];
+        return value && value > 0 ? `${value}${unit}` : onRequest(locale, whole.slice(0, offset));
+      },
+    );
 }
 
 /** Retire la mise en forme, pour les données structurées. */
@@ -82,12 +132,6 @@ export function RichText({ text, locale, tokens }: { text: string; locale: Local
       })}
     </>
   );
-}
-
-/** Équivalent indicatif, sous le prix en dirhams : les colonnes des tableaux gardent leur largeur. */
-export function EurHint({ mad, locale }: { mad: number; locale: Locale }) {
-  const text = formatEurApprox(mad, locale);
-  return text ? <span className="block text-xs font-normal text-cream-faint sm:text-sm">{text}</span> : null;
 }
 
 /** Grille de cartes compactes (2 colonnes dès 360 px). */
@@ -148,11 +192,9 @@ function PricingTable({ locale, vehicles }: { locale: Locale; vehicles: FleetMod
                 </td>
                 <td className={`${TABLE_CELL} whitespace-nowrap text-cream-muted`}>
                   <bdi>{formatPrice(vehicle.minTarif, locale)}</bdi>
-                  <EurHint mad={vehicle.minTarif} locale={locale} />
                 </td>
                 <td className={`${TABLE_CELL} whitespace-nowrap text-cream-muted`}>
                   <bdi>{formatPrice(vehicle.minTarifLong, locale)}</bdi>
-                  <EurHint mad={vehicle.minTarifLong} locale={locale} />
                 </td>
                 <td className={`${TABLE_CELL} text-cream-muted`}>
                   {vehicle.minCaution > 0 ? (
@@ -166,10 +208,7 @@ function PricingTable({ locale, vehicles }: { locale: Locale; vehicles: FleetMod
           </tbody>
         </table>
       </div>
-      <p className="mt-2 text-sm text-cream-faint">
-        {labels.pricingNote}
-        {vehicles.some((vehicle) => vehicle.highSeason) ? ` ${labels.pricingHighSeason}` : ''}
-      </p>
+      <p className="mt-2 text-sm text-cream-faint">{labels.pricingNote}</p>
     </div>
   );
 }

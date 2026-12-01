@@ -116,7 +116,24 @@ const page: LocalizedPage = {
           },
           {
             type: 'p',
-            text: "La caution se laisse au départ, par chèque, en espèces ou par empreinte de carte. Son montant dépend du véhicule : il figure dans le tableau quand il est renseigné, et l'équipe le confirme avant le départ. Pour le reste, lisez nos [conditions de location de voiture](route:conditions).",
+            text: "La caution se laisse au départ, par chèque, en espèces ou par empreinte de carte, et vous la récupérez quand la voiture revient en bon état. Son montant dépend du modèle, comme le montre le tableau ci-dessous. L'équipe le confirme avant le départ.",
+          },
+          {
+            type: 'table',
+            head: ['Modèle', 'Caution dès'],
+            rows: [
+              ['[Mercedes CLA](/catalogue/mercedes-cla)', '{caution:mercedes-cla}'],
+              ['[Volkswagen Touareg](/catalogue/volkswagen-touareg)', '{caution:volkswagen-touareg}'],
+              ['[Mercedes C 220](/catalogue/mercedes-c-220)', '{caution:mercedes-c-220}'],
+              ['[Range Rover Evoque](/catalogue/range-rover-evoque)', '{caution:range-rover-evoque}'],
+              ['[Mercedes E 220](/catalogue/mercedes-e-220)', '{caution:mercedes-e-220}'],
+              ['[Porsche Macan](/catalogue/porsche-macan)', '{caution:porsche-macan}'],
+              ['[Range Rover Sport](/catalogue/range-rover-sport)', '{caution:range-rover-sport}'],
+            ],
+          },
+          {
+            type: 'p',
+            text: "Pour le reste, lisez nos [conditions de location de voiture](route:conditions).",
           },
         ],
       },
@@ -163,7 +180,7 @@ const page: LocalizedPage = {
       },
       {
         q: 'Quelle caution et quelle assurance pour une voiture de luxe ?',
-        a: "La caution dépend du véhicule et se laisse au départ, par chèque, espèces ou empreinte de carte. Chaque voiture est couverte par une assurance tous risques avec franchise. L'équipe précise ces deux montants avant la réservation.",
+        a: "La caution dépend du modèle : le tableau des cautions ci-dessus donne le montant de chacun, par exemple à partir de {caution:mercedes-cla} pour la Mercedes CLA et à partir de {caution:range-rover-sport} pour le Range Rover Sport. Elle se laisse au départ, par chèque, espèces ou empreinte de carte. Chaque voiture est couverte par une assurance tous risques avec franchise, dont l'équipe précise le montant avant la réservation.",
       },
       {
         q: 'Peut-on louer une voiture de luxe avec chauffeur ?',

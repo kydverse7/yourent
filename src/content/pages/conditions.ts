@@ -4,7 +4,7 @@ const page: LocalizedPage = {
   fr: {
     metaTitle: 'Conditions de location de voiture à Casablanca | Yourent',
     metaDescription:
-      'Conditions de location de voiture à Casablanca : dès 21 ans, permis de plus de 2 ans, caution, assurance tous risques, annulation gratuite jusqu’à 24 h avant.',
+      'Conditions de location à Casablanca : dès 21 ans, permis de plus de 2 ans, caution, assurance tous risques, annulation gratuite jusqu’à 24 h avant.',
     eyebrow: 'Conditions',
     h1: 'Conditions de location de voiture à Casablanca : âge, documents, caution',
     intro:

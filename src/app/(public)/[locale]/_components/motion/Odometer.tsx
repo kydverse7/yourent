@@ -1,7 +1,7 @@
-import type { CSSProperties } from 'react';
+import { Fragment, type CSSProperties } from 'react';
 
 /** Un nombre et ses séparateurs (« 1 800 », « 4,8/5 ») : il se lit toujours de gauche à droite. */
-const NUMBER_RUN = /(\d(?:[\d\s.,/  ]*\d)?)/;
+const NUMBER_RUN = /(\d(?:[\d\s.,/  ]*\d)?)/;
 
 /**
  * Compteur à rouleaux : chaque chiffre défile jusqu'à sa valeur quand le nombre entre à l'écran
@@ -12,23 +12,27 @@ const NUMBER_RUN = /(\d(?:[\d\s.,/  ]*\d)?)/;
  */
 export function Odometer({ value, className = '' }: { value: string; className?: string }) {
   const parts = value.split(NUMBER_RUN).filter(Boolean);
+  // Chaque nombre a son texte masqué juste avant sa bande de chiffres : le texte lu garde l'ordre exact du
+  // texte visible (« dès 300 DH », « 8h-22h »), et l'unité (« DH », « درهم ») n'existe qu'une fois dans le HTML.
   return (
     <span className={className}>
-      <span className="sr-only">{value}</span>
-      <span className="odo" aria-hidden="true">
+      <span className="odo">
         {parts.map((part, index) =>
           /^\d/.test(part) ? (
-            <span key={index} className="odo-n">
-              {[...part].map((char, at) =>
-                /\d/.test(char) ? (
-                  <span key={at} className="odo-d" style={{ '--d': Number(char) } as CSSProperties} />
-                ) : (
-                  <span key={at} className="whitespace-pre">
-                    {char}
-                  </span>
-                ),
-              )}
-            </span>
+            <Fragment key={index}>
+              <span className="sr-only">{part}</span>
+              <span className="odo-n" aria-hidden="true">
+                {[...part].map((char, at) =>
+                  /\d/.test(char) ? (
+                    <span key={at} className="odo-d" style={{ '--d': Number(char) } as CSSProperties} />
+                  ) : (
+                    <span key={at} className="whitespace-pre">
+                      {char}
+                    </span>
+                  ),
+                )}
+              </span>
+            </Fragment>
           ) : (
             <span key={index} className="odo-unit whitespace-pre">
               {part}

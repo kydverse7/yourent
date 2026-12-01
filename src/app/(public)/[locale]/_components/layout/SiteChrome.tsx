@@ -12,9 +12,41 @@ import { MobileActionBar } from './MobileActionBar';
 import { MobileMenu, type MenuItem } from './MobileMenu';
 
 /* ── Colonnes de liens du pied de page ── */
-const FOOTER_RENTAL_KEYS: SeoRouteKey[] = ['aeroport', 'luxe', 'suv', 'automatique', 'longue-duree', 'economique', 'maroc', 'livraison-marrakech'];
+const FOOTER_RENTAL_KEYS: SeoRouteKey[] = ['luxe', 'suv', 'automatique', 'longue-duree', 'economique', 'maroc'];
 const FOOTER_BRAND_KEYS: SeoRouteKey[] = ['mercedes', 'range-rover', 'porsche'];
 const FOOTER_INFO_KEYS: SeoRouteKey[] = ['tarifs', 'conditions', 'faq', 'a-propos', 'contact'];
+
+/**
+ * Zones de livraison : les pages de lieu, sous les trois colonnes. Libellés courts : le lieu seul.
+ * Une page absente dans la langue est simplement omise. L'aéroport et Marrakech ne figurent qu'ici,
+ * pour ne pas répéter le même lien dans le pied de page.
+ * Livraison gratuite : Casablanca, aéroport Mohammed V, Marrakech et aéroport Marrakech-Ménara ;
+ * Mohammedia avec un léger supplément. Aucun libellé ne promet la gratuité.
+ */
+const DELIVERY_ZONES_TITLE: Record<Locale, string> = {
+  fr: 'Zones de livraison',
+  en: 'Delivery areas',
+  ar: 'مناطق التوصيل',
+};
+const DELIVERY_ZONES: Record<Locale, { key: SeoRouteKey; label: string }[]> = {
+  fr: [
+    { key: 'aeroport', label: 'Aéroport Mohammed V' },
+    { key: 'maarif', label: 'Maarif' },
+    { key: 'casa-voyageurs', label: 'Gare Casa Voyageurs' },
+    { key: 'bouskoura', label: 'Bouskoura' },
+    { key: 'mohammedia', label: 'Mohammedia' },
+    { key: 'livraison-marrakech', label: 'Marrakech et aéroport Ménara' },
+  ],
+  en: [
+    { key: 'aeroport', label: 'Mohammed V Airport' },
+    { key: 'livraison-marrakech', label: 'Marrakech and Menara Airport' },
+  ],
+  /* Pas de page « livraison à Marrakech » en arabe : la page Casablanca - Marrakech traite la livraison. */
+  ar: [
+    { key: 'aeroport', label: 'مطار محمد الخامس' },
+    { key: 'marrakech', label: 'مراكش' },
+  ],
+};
 
 function TikTokIcon({ className }: { className?: string }) {
   return (
@@ -140,6 +172,12 @@ export function SiteFooter({ locale }: { locale: Locale }) {
       ],
     },
   ];
+  const zones = DELIVERY_ZONES[locale].flatMap(({ key, label }) => {
+    const href = getRoutePath(key, locale);
+    return href ? [{ href, label }] : [];
+  });
+  const linkClass =
+    'flex min-h-11 items-center text-[0.9375rem] text-cream-muted transition-colors hover:text-gold sm:min-h-9';
   const country = locale === 'ar' ? 'المغرب' : locale === 'fr' ? 'Maroc' : 'Morocco';
   const socials = [
     { label: 'Instagram', href: BUSINESS.social.instagram, Icon: Instagram },
@@ -221,10 +259,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 <ul className="mt-2">
                   {column.links.map((link) => (
                     <li key={link.href}>
-                      <Link
-                        href={link.href}
-                        className="flex min-h-11 items-center text-[0.9375rem] text-cream-muted transition-colors hover:text-gold sm:min-h-9"
-                      >
+                      <Link href={link.href} className={linkClass}>
                         {link.label}
                       </Link>
                     </li>
@@ -232,6 +267,20 @@ export function SiteFooter({ locale }: { locale: Locale }) {
                 </ul>
               </div>
             ))}
+            {zones.length > 0 && (
+              <div className="col-span-full">
+                <p className="t-label text-cream">{DELIVERY_ZONES_TITLE[locale]}</p>
+                <ul className="mt-2 flex flex-wrap gap-x-6">
+                  {zones.map((link) => (
+                    <li key={link.href}>
+                      <Link href={link.href} className={linkClass}>
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </nav>
         </div>
 

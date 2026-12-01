@@ -49,7 +49,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'The prices below are daily rates for rentals of 5 to 10 days. After 10 days, the rate drops automatically on most of them, but high season can suspend this. To estimate your budget, multiply the rate of the model by the number of days, 5 at least.',
+          text: 'The prices below are daily rates for rentals of 5 to 10 days. After 10 days, the rate drops automatically on most of them. To estimate your budget, multiply the rate of the model by the number of days, 5 at least.',
         },
         { type: 'pricing' },
         {
@@ -115,7 +115,24 @@ const page: PageContent = {
         },
         {
           type: 'p',
-          text: 'The deposit is left at pick-up, by cheque, in cash or by card imprint. The amount depends on the car: it appears in the price table when it is set, and the team confirms it before pick-up. The rest is in the [car rental requirements](route:conditions).',
+          text: 'The deposit is left at pick-up, by cheque, in cash or by card imprint, and you get it back when the car returns in good condition. The amount depends on the model, as the table below shows. The team confirms it before pick-up.',
+        },
+        {
+          type: 'table',
+          head: ['Model', 'Deposit from'],
+          rows: [
+            ['[Mercedes CLA](/catalogue/mercedes-cla)', '{caution:mercedes-cla}'],
+            ['[Volkswagen Touareg](/catalogue/volkswagen-touareg)', '{caution:volkswagen-touareg}'],
+            ['[Mercedes C 220](/catalogue/mercedes-c-220)', '{caution:mercedes-c-220}'],
+            ['[Range Rover Evoque](/catalogue/range-rover-evoque)', '{caution:range-rover-evoque}'],
+            ['[Mercedes E 220](/catalogue/mercedes-e-220)', '{caution:mercedes-e-220}'],
+            ['[Porsche Macan](/catalogue/porsche-macan)', '{caution:porsche-macan}'],
+            ['[Range Rover Sport](/catalogue/range-rover-sport)', '{caution:range-rover-sport}'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'The rest is in the [car rental requirements](route:conditions).',
         },
       ],
     },
@@ -158,7 +175,7 @@ const page: PageContent = {
     },
     {
       q: 'What deposit is required for a luxury car?',
-      a: 'You leave it at pick-up, by cheque, cash or card imprint. The amount depends on the car, so the team gives it to you at confirmation. You recover it if the car returns in good condition.',
+      a: 'It depends on the model, and the deposit table above gives the amount for each one: for example from {caution:mercedes-cla} for the Mercedes CLA and from {caution:range-rover-sport} for the Range Rover Sport. You leave it at pick-up, by cheque, cash or card imprint, and recover it if the car returns in good condition.',
     },
     {
       q: 'Are the luxury cars insured?',

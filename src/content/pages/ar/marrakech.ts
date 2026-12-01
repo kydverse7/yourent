@@ -1,9 +1,9 @@
 import type { PageContent } from '../../types';
 
 const page: PageContent = {
-  metaTitle: 'كراء السيارات من الدار البيضاء إلى مراكش | Yourent',
+  metaTitle: 'تأجير السيارات من الدار البيضاء إلى مراكش | Yourent',
   metaDescription:
-    'كراء السيارات من الدار البيضاء إلى مراكش: توصيل مجاني في الدار البيضاء ومطار محمد الخامس، وفي مراكش ومطار المنارة، من {minPrice} درهم في اليوم.',
+    'تأجير السيارات من الدار البيضاء إلى مراكش: توصيل مجاني في الدار البيضاء ومطار محمد الخامس، وفي مراكش ومطار المنارة، من {minPrice} درهم في اليوم.',
   eyebrow: 'طريق مراكش',
   h1: 'كراء السيارات من الدار البيضاء إلى مراكش: الانطلاق من المدينة أو من المطار',
   intro:
@@ -198,7 +198,7 @@ const page: PageContent = {
       a: 'لا، لأن مدة الكراء لا تقل عن 5 أيام. وتبدأ الأسعار من {minPrice} درهم في اليوم، وتنخفض بعد 10 أيام في معظم الطرازات.',
     },
   ],
-  related: ['aeroport', 'maroc', 'suv', 'automatique', 'tarifs'],
+  related: ['aeroport', 'maroc', 'longue-duree', 'suv', 'automatique', 'tarifs'],
 };
 
 export default page;

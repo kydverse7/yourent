@@ -8,7 +8,7 @@ const page: LocalizedPage = {
     eyebrow: 'Petits budgets',
     h1: 'Location de voiture pas chère à Casablanca : les modèles les moins chers',
     intro:
-      "Yourent propose une location de voiture pas chère à Casablanca : la Fiat 500 et l'Opel Corsa, les modèles les moins chers de la flotte, dès {minPrice} DH par jour, et le Dacia Duster à {maxPrice} DH. La livraison est gratuite à Casablanca et à l'aéroport, et l'assurance tous risques avec franchise est incluse. La location dure toutefois 5 jours au minimum.",
+      "Yourent propose une location de voiture pas chère à Casablanca : la Fiat 500 et l'Opel Corsa, les modèles les moins chers de la flotte, dès {minPrice} DH par jour, et le Dacia Duster à {maxPrice} DH. La livraison est gratuite à Casablanca et à l'aéroport, et l'assurance tous risques avec franchise est incluse. La location se fait à partir de 5 jours : une Fiat 500 revient ainsi à {total:5:fiat-500} pour 5 jours, livraison comprise.",
     breadcrumb: 'Voiture pas chère',
     vehicles: { maxPrice: 500, sort: 'asc' },
     sections: [
@@ -17,7 +17,7 @@ const page: LocalizedPage = {
         blocks: [
           {
             type: 'p',
-            text: "Pour une **location de voiture pas chère à Casablanca**, quatre modèles de la flotte restent à {maxPrice} DH par jour ou moins. Le tableau donne le tarif de 5 à 10 jours, puis celui au-delà de 10 jours, qui baisse automatiquement sur la plupart de ces modèles.",
+            text: "Pour une **location de voiture pas chère à Casablanca**, quatre modèles de la flotte restent à {maxPrice} DH par jour ou moins. Le tableau donne le tarif de 5 à 10 jours, puis celui au-delà de 10 jours tel qu'il s'applique aujourd'hui.",
           },
           { type: 'pricing' },
           {
@@ -26,6 +26,46 @@ const page: LocalizedPage = {
               "La [Fiat 500](/catalogue/fiat-500) et l'[Opel Corsa](/catalogue/opel-corsa) : citadines à essence, boîte manuelle, les moins chères, à {minPrice} DH par jour.",
               "La [Fiat 500 Cabriolet](/catalogue/fiat-500-cabriolet) : automatique, pour ceux qui veulent une petite voiture sans embrayage.",
               "Le [Dacia Duster](/catalogue/dacia-duster) : un SUV diesel plus spacieux, à {price:dacia-duster} DH par jour, et donc le plus économique pour partir à plusieurs ou charger des bagages.",
+            ],
+          },
+        ],
+      },
+      {
+        h2: "Le vrai coût d'une location pas chère : 5 jours minimum",
+        blocks: [
+          {
+            type: 'p',
+            text: "Chez Yourent, la location se fait à partir de 5 jours. Le bon réflexe est donc de raisonner sur le total plutôt que sur le prix par jour. Voici ce que coûte une location de 5 jours, calculée à partir des tarifs actuels (tarif par jour multiplié par 5).",
+          },
+          {
+            type: 'table',
+            head: ['Modèle', 'Tarif par jour', 'Total pour 5 jours'],
+            rows: [
+              ['[Fiat 500](/catalogue/fiat-500)', '{price:fiat-500} DH', '{total:5:fiat-500}'],
+              ['[Opel Corsa](/catalogue/opel-corsa)', '{price:opel-corsa} DH', '{total:5:opel-corsa}'],
+              ['[Fiat 500 Cabriolet](/catalogue/fiat-500-cabriolet)', '{price:fiat-500-cabriolet} DH', '{total:5:fiat-500-cabriolet}'],
+              ['[Dacia Duster](/catalogue/dacia-duster)', '{price:dacia-duster} DH', '{total:5:dacia-duster}'],
+            ],
+          },
+          {
+            type: 'p',
+            text: "Ces montants comprennent la livraison gratuite à Casablanca et à l'aéroport, ainsi que l'assurance tous risques avec franchise. Le carburant, les péages et la caution (rendue au retour de la voiture en bon état) ne font pas partie du total.",
+          },
+        ],
+      },
+      {
+        h2: 'Pourquoi une location de 5 jours reste avantageuse',
+        blocks: [
+          {
+            type: 'p',
+            text: "Sur une location de 5 jours ou plus, c'est le total qui compte, et plusieurs frais courants sont déjà compris chez Yourent.",
+          },
+          {
+            type: 'list',
+            items: [
+              "**Livraison gratuite** : la voiture vous est remise à votre adresse à Casablanca ou à l'aéroport, sans supplément.",
+              "**Un total clair** : le tableau ci-dessus donne le coût de 5 jours pour chaque modèle, calculé à partir des tarifs actuels.",
+              "**Un seul contrat pour un long séjour** : pour plusieurs semaines, un contrat sur toute la durée évite de renouveler la location et de changer de voiture.",
             ],
           },
         ],
@@ -92,7 +132,7 @@ const page: LocalizedPage = {
           {
             type: 'list',
             items: [
-              "**Louer plus longtemps** : au-delà de 10 jours, le tarif par jour baisse sur la plupart des modèles, comme l'explique notre [location de voiture longue durée à Casablanca](route:longue-duree).",
+              "**Louer plus longtemps** : le tarif par jour au-delà de 10 jours figure dans le tableau de chaque modèle, comme l'explique notre [location de voiture longue durée à Casablanca](route:longue-duree).",
               "**Choisir une citadine** : pour la ville de Casablanca, la Fiat 500 ou l'Opel Corsa suffisent largement.",
               "**Se faire livrer** : la livraison gratuite vous évite des allers-retours vers une agence.",
               "**Réserver avec des dates précises** : la recherche du catalogue montre les voitures libres et leur tarif, sans surprise.",
@@ -114,7 +154,7 @@ const page: LocalizedPage = {
     faq: [
       {
         q: 'Quel est le prix minimum pour louer une voiture à Casablanca chez Yourent ?',
-        a: "À partir de {minPrice} DH par jour, pour la Fiat 500 et l'Opel Corsa. Le tableau indique ensuite le tarif de chaque modèle au-delà de 10 jours.",
+        a: "À partir de {minPrice} DH par jour, pour la Fiat 500 et l'Opel Corsa, soit {total:5:fiat-500} pour la durée minimale de 5 jours. Le tableau indique ensuite le tarif de chaque modèle au-delà de 10 jours.",
       },
       {
         q: 'Que comprend le prix de la location ?',

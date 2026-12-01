@@ -2,9 +2,9 @@ import type { LocalizedPage } from '../types';
 
 const page: LocalizedPage = {
   fr: {
-    metaTitle: 'Location voiture Maarif Casablanca dès {minPrice} DH | Yourent',
+    metaTitle: 'Agence location voiture Maârif Casablanca, 8h-22h | Yourent',
     metaDescription:
-      'Location voiture Maarif Casablanca : agence Rue Ibnou Mounir, livraison gratuite au Maarif, dès {minPrice} DH par jour, note Google 4,8/5, réservation par dates.',
+      'Agence de location de voiture au Maârif, Casablanca : livraison gratuite 7j/7 de 8h à 22h, dès {minPrice} DH/jour, 5 jours minimum, note Google 4,8/5.',
     eyebrow: 'Maarif',
     h1: 'Location de voiture au Maarif, Casablanca : agence et livraison gratuite',
     intro:

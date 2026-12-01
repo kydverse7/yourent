@@ -163,7 +163,7 @@ const page: PageContent = {
       a: 'No, because the minimum rental is 5 days. Rates start at {minPrice} MAD per day and drop after 10 days on most models.',
     },
   ],
-  related: ['livraison-marrakech', 'aeroport', 'maroc', 'suv', 'automatique', 'tarifs'],
+  related: ['livraison-marrakech', 'aeroport', 'maroc', 'longue-duree', 'mre', 'suv', 'automatique', 'tarifs'],
 };
 
 export default page;

@@ -8,7 +8,7 @@ const article: Article = {
   intro: `Pour un MRE, c'est-à-dire un Marocain résidant à l'étranger, le plus simple est de réserver la voiture de location avant le départ, avec ses dates de séjour. On peut alors se la faire livrer à l'aéroport Mohammed V ou à l'adresse du séjour. Chez Yourent, la livraison est gratuite à l'aéroport et dans tout Casablanca, et la location démarre à 5 jours. L'équipe confirme ensuite sur WhatsApp ; voici comment préparer la démarche.`,
   excerpt: `Réserver tôt, choisir les bonnes dates, préparer ses documents et se faire livrer la voiture à l'arrivée : le guide des MRE pour une location d'été à Casablanca.`,
   datePublished: '2026-11-05',
-  dateModified: '2026-11-26',
+  dateModified: '2026-12-01',
   sections: [
     {
       h2: `MRE : pourquoi réserver sa voiture de location avant de partir ?`,
@@ -71,7 +71,7 @@ const article: Article = {
       blocks: [
         {
           type: 'p',
-          text: `Le tarif est affiché par jour. Pour un séjour de trois semaines, par exemple, le tarif réduit au-delà de 10 jours entre en jeu sur la plupart des modèles. En pleine saison, il peut toutefois être suspendu : faites-le confirmer par l'équipe. Pour une famille avec valises, un SUV diesel comme le [Dacia Duster](/catalogue/dacia-duster) ({price:dacia-duster} DH par jour) ou le [Volkswagen Tiguan](/catalogue/volkswagen-tiguan) ({price:volkswagen-tiguan} DH) convient bien. La [berline Toyota Corolla](/catalogue/toyota-corolla) ({price:toyota-corolla} DH) est hybride et automatique.`,
+          text: `Le tarif est affiché par jour. Pour un séjour de trois semaines, par exemple, le tarif réduit au-delà de 10 jours entre en jeu sur la plupart des modèles. Faites-le confirmer par l'équipe pour vos dates. Pour une famille avec valises, un SUV diesel comme le [Dacia Duster](/catalogue/dacia-duster) ({price:dacia-duster} DH par jour) ou le [Volkswagen Tiguan](/catalogue/volkswagen-tiguan) ({price:volkswagen-tiguan} DH) convient bien. La [berline Toyota Corolla](/catalogue/toyota-corolla) ({price:toyota-corolla} DH) est hybride et automatique.`,
         },
         {
           type: 'p',

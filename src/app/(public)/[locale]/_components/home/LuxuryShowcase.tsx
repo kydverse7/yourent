@@ -5,7 +5,6 @@ import Link from '@/lib/i18n/LocaleLink';
 import { formatPrice } from '@/lib/format';
 import { t as tr, type Locale } from '@/lib/i18n/translations';
 import type { FleetModel } from '@/lib/seo/fleet';
-import { formatEurApprox } from '@/lib/site';
 import { fuelLabel, gearLabel } from '../../catalogue/_lib/specLabels';
 import { CinemaPhoto } from '../ui/CinemaPhoto';
 import { photoFor, type PhotoSet } from './showcaseData';
@@ -125,7 +124,6 @@ export function LuxuryShowcase({
         <div className="lux-container showcase-body">
           <ol className="showcase-stage">
             {models.map((model, index) => {
-              const eur = formatEurApprox(model.price, locale);
               return (
                 <li
                   key={model.slug}
@@ -194,7 +192,6 @@ export function LuxuryShowcase({
                           <bdi className="t-price text-[2rem]">{formatPrice(model.price, locale)}</bdi>
                           <span className="text-sm text-cream-muted">{t('ui.perDay')}</span>
                         </span>
-                        {eur && <span className="text-sm text-cream-faint">{eur}</span>}
                       </p>
                     )}
                     <Link

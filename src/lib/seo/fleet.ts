@@ -17,10 +17,11 @@ export type FleetModel = {
   places: number;
   /** Tarif par jour le plus bas, de 5 à 10 jours. */
   minTarif: number;
-  /** Tarif par jour le plus bas au-delà de 10 jours : égal à minTarif pendant la haute saison. */
+  /**
+   * Tarif par jour le plus bas au-delà de 10 jours : égal à minTarif quand le tableau de bord suspend
+   * le tarif réduit (réglage `parametres.highSeason`, jamais affiché sur le site public).
+   */
   minTarifLong: number;
-  /** Haute saison activée dans le tableau de bord : le tarif réduit ne s'applique pas. */
-  highSeason: boolean;
   /** Caution la plus basse renseignée, 0 si aucune n'est renseignée. */
   minCaution: number;
   count: number;
@@ -87,7 +88,6 @@ function groupModels(rows: VehicleRow[], highSeason: boolean): FleetModel[] {
         places: row.places ?? 0,
         minTarif: tarif,
         minTarifLong: tarifLong,
-        highSeason,
         minCaution: caution,
         count: 1,
         countDispo: row.statut === 'disponible' ? 1 : 0,

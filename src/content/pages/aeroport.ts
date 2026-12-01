@@ -2,7 +2,7 @@ import type { LocalizedPage } from '../types';
 
 const page: LocalizedPage = {
   fr: {
-    metaTitle: 'Location voiture aéroport Casablanca dès {minPrice} DH | Yourent',
+    metaTitle: 'Location voiture aéroport Casablanca (Mohammed V) | Yourent',
     metaDescription:
       "Location voiture aéroport Mohammed V à Casablanca : livraison gratuite à l'arrivée, dès {minPrice} DH/jour, assurance tous risques, note Google 4,8/5.",
     eyebrow: 'Aéroport Mohammed V',
@@ -43,11 +43,11 @@ const page: LocalizedPage = {
         ],
       },
       {
-        h2: "Comment se passe la remise du véhicule à l'aéroport",
+        h2: "Comment se passe la livraison à l'aéroport Mohammed V",
         blocks: [
           {
             type: 'p',
-            text: "Voici le déroulé complet d'une location de voiture à l'aéroport de Casablanca, de la demande à la restitution.",
+            text: "Voici le déroulé complet d'une location de voiture à l'aéroport Mohammed V, de la demande à la restitution. Le rendez-vous se prend de 8 h à 22 h, tous les jours, et le point exact vous est confirmé sur WhatsApp.",
           },
           {
             type: 'list',
@@ -171,6 +171,10 @@ const page: LocalizedPage = {
             type: 'p',
             text: "Comme la location dure au moins 5 jours, elle vise surtout les voyageurs qui gardent la voiture pendant leur séjour. Si votre voyage continue hors de la ville, notre page [location de voiture au Maroc](route:maroc) explique comment partir de Casablanca. Et si vous atterrissez à Marrakech plutôt qu'à Casablanca, la livraison à l'aéroport Marrakech-Ménara est gratuite elle aussi : voyez notre page [location de voiture à Marrakech](route:livraison-marrakech).",
           },
+          {
+            type: 'p',
+            text: 'Vous logez en périphérie de Casablanca ? Voyez la [location de voiture à Bouskoura](route:bouskoura) et la [location de voiture à Mohammedia](route:mohammedia), où la livraison se confirme avec l’équipe (léger supplément à Mohammedia). La page [location de voiture au Maârif](route:maarif) présente le quartier de l’agence, et celle de la [gare Casa Voyageurs](route:casa-voyageurs) s’adresse aux voyageurs en train. Pour préparer le voyage, lisez notre [guide pour louer une voiture à Casablanca](/blog/louer-voiture-casablanca-guide). En été, l’article [MRE : réserver sa voiture de location pour l’été](/blog/mre-reserver-voiture-ete) traite ce cas, et pour une arrivée à Marrakech, voyez l’article [aéroport Marrakech-Ménara : récupérer sa voiture de location](/blog/aeroport-marrakech-menara-voiture-location).',
+          },
         ],
       },
       {
@@ -212,8 +216,20 @@ const page: LocalizedPage = {
         q: "Peut-on rendre la voiture à l'aéroport à la fin de la location ?",
         a: "Le lieu de restitution se convient avec l'équipe au moment de la confirmation. Précisez-le dès votre demande pour qu'elle vous réponde sur WhatsApp avant le départ.",
       },
+      {
+        q: "À quelles heures la voiture peut-elle être remise à l'aéroport ?",
+        a: "L'équipe travaille de 8 h à 22 h, 7j/7. Indiquez votre heure d'arrivée dès la demande : elle fixe le rendez-vous avec vous sur WhatsApp.",
+      },
+      {
+        q: "Combien coûte une location depuis l'aéroport, et pour combien de jours ?",
+        a: "Les tarifs partent de {minPrice} DH par jour selon le modèle, et la location dure 5 jours minimum : il n'y a pas de formule à la journée ni au week-end. La livraison à l'aéroport ne s'ajoute pas au prix, car elle est gratuite.",
+      },
+      {
+        q: "Que vérifie-t-on au moment de la remise du véhicule ?",
+        a: "Vous présentez votre pièce d'identité et votre permis, la caution est demandée, puis l'état de la voiture est vérifié avec vous avant le départ. Notez le niveau de carburant et les éventuelles rayures avec l'équipe : cela facilite la restitution.",
+      },
     ],
-    related: ['tarifs', 'conditions', 'suv', 'automatique', 'europe', 'marrakech', 'livraison-marrakech'],
+    related: ['tarifs', 'conditions', 'suv', 'automatique', 'europe', 'mre', 'marrakech', 'livraison-marrakech'],
   },
 };
 

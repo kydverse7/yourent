@@ -3,11 +3,11 @@ import type { PageContent } from '../../types';
 const page: PageContent = {
   metaTitle: 'Long-Term & Monthly Car Rental Casablanca | Yourent',
   metaDescription:
-    'Long-term car rental in Casablanca, for several weeks or by the month: lower daily rate after 10 days on most models, from {minPrice} MAD/day, free delivery.',
+    'Long-term car rental in Casablanca, for several weeks or by the month: "over 10 days" rate shown per model, from {minPrice} MAD/day, free delivery.',
   eyebrow: 'Long-term',
   h1: 'Long-term car rental in Casablanca, by the week or by the month',
   intro:
-    'Yourent offers long-term car rental in Casablanca for several weeks or by the month, from {minPrice} MAD per day. On most models, the rate drops automatically after 10 days, and delivery is free in Casablanca and at Mohammed V airport. For an exact monthly price, the team answers on WhatsApp based on the model and your dates.',
+    'Yourent offers long-term car rental in Casablanca for several weeks or by the month, from {minPrice} MAD per day. After 10 days, the table shows the long-rental rate of each model, and delivery is free in Casablanca and at Mohammed V airport. For an exact monthly price, the team answers on WhatsApp based on the model and your dates.',
   breadcrumb: 'Long-term',
   vehicles: { sort: 'asc' },
   sections: [
@@ -16,7 +16,7 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'At Yourent, **long-term car rental** is not a separate package: it is the same rental, just longer. The minimum is 5 days. Between 5 and 10 days, the daily rate is the one in the catalogue. From day 11, a lower daily rate applies on most models, with no code and no haggling. High season can suspend this reduction, so ask the team to confirm it for your dates.',
+          text: 'At Yourent, **long-term car rental** is not a separate package: it is the same rental, just longer. The minimum is 5 days. Between 5 and 10 days, the daily rate is the one in the catalogue. From day 11, the "Over 10 days" column of the table applies. On some models, that rate can be the same as the 5-to-10-day one: the table always shows the rate actually applied, so we announce no discount that is not in it.',
         },
         {
           type: 'p',
@@ -29,12 +29,34 @@ const page: PageContent = {
       blocks: [
         {
           type: 'p',
-          text: 'There is no monthly price list on display, because the cost depends on the model, the exact length and the period. To estimate, take the rate in the "Over 10 days" column of the table and multiply it by the number of days. A Dacia Duster, for example, starts at {price:dacia-duster} MAD per day for 5 to 10 days, and a Volkswagen Tiguan at {price:volkswagen-tiguan} MAD. The table shows their reduced rate.',
+          text: 'There is no monthly price list on display, because the cost depends on the model, the exact length and the period. To estimate, take the rate in the "Over 10 days" column of the table and multiply it by the number of days. A Dacia Duster, for example, starts at {price:dacia-duster} MAD per day for 5 to 10 days, and a Volkswagen Tiguan at {price:volkswagen-tiguan} MAD. The table shows their rate beyond 10 days.',
         },
         { type: 'pricing' },
         {
           type: 'p',
           text: 'To get a precise monthly figure, message the team on WhatsApp with the model you want, the start date and the planned length. They reply with the amount, the deposit and what they can offer.',
+        },
+      ],
+    },
+    {
+      h2: 'Example: a 30-day rental',
+      blocks: [
+        {
+          type: 'p',
+          text: 'Here is what a 30-day rental comes to, worked out from the current rates: the daily rate in the "Over 10 days" column multiplied by 30. No discount is added to this calculation.',
+        },
+        {
+          type: 'table',
+          head: ['Model', 'Daily rate beyond 10 days', 'Total for 30 days'],
+          rows: [
+            ['[Dacia Duster](/catalogue/dacia-duster)', '{long:dacia-duster}', '{total:30:dacia-duster}'],
+            ['[Toyota Corolla](/catalogue/toyota-corolla)', '{long:toyota-corolla}', '{total:30:toyota-corolla}'],
+            ['[Volkswagen Tiguan](/catalogue/volkswagen-tiguan)', '{long:volkswagen-tiguan}', '{total:30:volkswagen-tiguan}'],
+          ],
+        },
+        {
+          type: 'p',
+          text: 'These totals include free delivery in Casablanca and at the airport, and comprehensive insurance with an excess. Fuel, tolls and the deposit (returned when the car comes back in good condition) are not included. For an exact amount for your dates, message the team on WhatsApp.',
         },
       ],
     },
@@ -96,8 +118,8 @@ const page: PageContent = {
   ],
   faq: [
     {
-      q: 'After how many days does the daily rate go down?',
-      a: 'From day 11 on most models, with nothing to request. From 5 to 10 days, you pay the standard rate for the model.',
+      q: 'After how many days does the rate change?',
+      a: 'From day 11, the rate in the "Over 10 days" column of the table applies. On some models it can be the same as the 5-to-10-day rate: the table always shows the rate actually applied.',
     },
     {
       q: 'Can I rent a car by the month in Casablanca?',
@@ -116,11 +138,19 @@ const page: PageContent = {
       a: 'Tell the team before your end date. An extension depends on whether the car is free, because it may be booked right after you.',
     },
     {
-      q: 'Do I have to pay for the whole rental up front?',
-      a: 'The online booking is a request, with no payment. The way you pay is then agreed with the team, who explain it at confirmation on WhatsApp.',
+      q: 'Do I pay up front, and what deposit is needed?',
+      a: 'The online booking is a request, with no payment: the way you pay is then agreed with the team, who explain it at confirmation on WhatsApp. As for any rental, a deposit is taken at pick-up, by cheque, cash or card imprint. The amount depends on the car and is listed per model in the price table; it is returned when the car comes back in good condition.',
+    },
+    {
+      q: 'How much does a 30-day rental cost?',
+      a: 'Take the daily rate of the model beyond 10 days and multiply it by 30. A [Dacia Duster](/catalogue/dacia-duster), for example, comes to {total:30:dacia-duster} for 30 days, with no discount added. The team confirms the exact amount on WhatsApp.',
+    },
+    {
+      q: "Who pays for servicing and oil changes on a monthly rental?",
+      a: "The agency does. On monthly and long-term rentals, servicing and oil changes are taken care of by the agency, so there is nothing for you to arrange or pay on that side.",
     },
   ],
-  related: ['tarifs', 'economique', 'suv', 'luxe-longue-duree', 'conditions', 'aeroport'],
+  related: ['tarifs', 'economique', 'suv', 'luxe-longue-duree', 'conditions', 'aeroport', 'maroc'],
 };
 
 export default page;

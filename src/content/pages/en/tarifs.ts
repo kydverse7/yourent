@@ -7,7 +7,7 @@ const page: PageContent = {
   eyebrow: 'Prices',
   h1: 'Car rental prices in Casablanca',
   intro:
-    "Yourent's car rental prices in Casablanca start at {fleetMin} MAD per day, with a minimum rental of 5 days. On most models, the price drops automatically after 10 days, although high season can suspend this. The list below shows the current rate of each model.",
+    "Yourent's car rental prices in Casablanca start at {fleetMin} MAD per day, with a minimum rental of 5 days. On most models, the price drops automatically after 10 days. The list below shows the current rate of each model.",
   breadcrumb: 'Prices',
   vehicles: { sort: 'asc' },
   sections: [
