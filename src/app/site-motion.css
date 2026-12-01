@@ -5,6 +5,8 @@
    - animations pilotées par le défilement en CSS pur (animation-timeline: view() / scroll()),
      sans JavaScript : le calcul se fait hors du fil principal ;
    - seulement transform, opacity, clip-path et stroke-dashoffset ; ni flou ni animation infinie ;
+   - mobile et écrans tactiles : les volets en clip-path (repeints à chaque image par le fil principal) sont
+     remplacés par transform et opacity, calculés hors du fil principal (bloc « MOBILE ET TACTILE », avant le repli) ;
    - l'état de base (hors @supports) est toujours lisible : rien n'est masqué par défaut.
      Les états « cachés » n'existent que dans les @keyframes, ou sous html.io (classe posée par le
      petit script de repli de PublicLayoutShell quand le navigateur ne gère pas animation-timeline) ;
@@ -1646,13 +1648,18 @@ details[open] > summary .acc-chevron {
   [dir='rtl'] .hero-in.t-eyebrow::before {
     transform-origin: 100% 50%;
   }
-  /* En-têtes des pages intérieures : le titre monte (sans masque), le reste suit. */
+  /* En-têtes des pages intérieures : le titre monte (sans masque), le reste suit.
+     L'introduction (.t-lead), souvent l'élément LCP, monte elle aussi sans masque : elle est peinte entière dès la
+     première image (le volet clip-path la masquait jusqu'à 0,8 s et retardait le LCP). */
   .page-title {
     animation: hero-rise 0.7s var(--ease-lux) both;
   }
   .page-in {
     animation: hero-fade 0.6s var(--ease-lux) both;
     animation-delay: calc(0.1s + var(--in, 0) * 0.08s);
+  }
+  .t-lead.page-in {
+    animation-name: hero-rise;
   }
   /* Bandeau des marques : défilement continu (piste doublée), pause au survol et au clavier. */
   .marquee {
@@ -2216,6 +2223,136 @@ details[open] > summary .acc-chevron {
     }
     .showcase-item.has-photo .showcase-shot-shade {
       background: radial-gradient(ellipse 90% 80% at 55% 50%, transparent 55%, rgba(10, 10, 10, 0.4) 100%);
+    }
+  }
+}
+
+/* ══════════════ MOBILE ET TACTILE : MÊMES SCÈNES, SANS clip-path ══════════════
+   Un clip-path animé n'est pas composé : chaque image du défilement est recalculée et repeinte par le fil
+   principal, qui répond alors moins vite aux appuis (INP). Sous 1024 px et sur écran tactile, les volets
+   deviennent des glissements et des fondus (transform, opacity), joués hors du fil principal.
+   L'ordinateur à souris garde la version d'origine. */
+@keyframes in-rise {
+  from {
+    transform: translate3d(0, 0.5rem, 0);
+  }
+}
+@keyframes acc-open-lite {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -0.5rem, 0);
+  }
+}
+/* Fiche de la vitrine : mêmes temps que sc-info-*, sans le volet. */
+@keyframes sci-first {
+  0%,
+  69.49% {
+    opacity: 1;
+    transform: none;
+  }
+  84.75%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -1.5rem, 0);
+  }
+}
+@keyframes sci-mid {
+  0%,
+  13.24% {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  26.47%,
+  73.53% {
+    opacity: 1;
+    transform: none;
+  }
+  86.76%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -1.5rem, 0);
+  }
+}
+@keyframes sci-last {
+  0%,
+  15.25% {
+    opacity: 0;
+    transform: translate3d(0, 1.5rem, 0);
+  }
+  30.51%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Vitrine en photos : la voiture suivante glisse depuis le côté de lecture et couvre la précédente (au lieu du volet). */
+@keyframes scpm-mid {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(calc(var(--dir) * 100%), 0, 0);
+  }
+  26.47%,
+  73.53% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0.25;
+    transform: scale(0.96);
+  }
+}
+@keyframes scpm-last {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(calc(var(--dir) * 100%), 0, 0);
+  }
+  30.51%,
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @media (max-width: 1023.98px), (pointer: coarse) {
+    /* Entrée au chargement : sans masque ; l'introduction (élément LCP) ne bouge pas du tout. */
+    .hero-in,
+    .page-in {
+      animation-name: in-rise;
+    }
+    .t-lead.page-in {
+      animation: none;
+    }
+    details[open] > .acc-body {
+      animation-name: acc-open-lite;
+    }
+
+    @supports (animation-timeline: view()) {
+      /* Titres de section : ils montent en fondu, comme le sur-titre et le texte qui les entourent. */
+      .rv-clip {
+        animation-name: rv-up;
+      }
+      /* Volet et rideau de section : remplacés par la montée en fondu. */
+      .scene-wipe,
+      .scene-curtain {
+        --scene: scene-rise;
+      }
+      /* Vitrine épinglée (la fiche au clavier reste fixe : .showcase-info:focus-within, plus spécifique). */
+      .showcase-info {
+        animation-name: sci-mid;
+      }
+      .showcase-item:first-child .showcase-info {
+        animation-name: sci-first;
+      }
+      .showcase-item:last-child .showcase-info {
+        animation-name: sci-last;
+      }
+      .showcase-item.has-photo .showcase-car {
+        animation-name: scpm-mid;
+      }
+      /* (la première voiture garde scp-first, déjà sans clip-path) */
+      .showcase-item.has-photo:last-child .showcase-car {
+        animation-name: scpm-last;
+      }
     }
   }
 }

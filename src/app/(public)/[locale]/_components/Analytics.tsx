@@ -282,11 +282,45 @@ function flush(state: TrackerState): void {
   }
 }
 
-function measureScroll(page: PageState): void {
+/*
+ * Hauteurs de la page et de l'écran gardées en mémoire : pendant le défilement, seul scrollY est lu.
+ * Lire scrollHeight à chaque image obligeait le navigateur à recalculer la mise en page (appuis plus lents).
+ * Un ResizeObserver les met à jour quand la page change de taille (contenu rendu à l'approche, images...).
+ */
+let pageHeight = 0;
+let viewHeight = 0;
+let sizeObserver: ResizeObserver | null = null;
+
+function readSizes(): void {
   const doc = document.documentElement;
-  const height = Math.max(doc.scrollHeight, document.body?.scrollHeight ?? 0);
-  const seen = window.scrollY + window.innerHeight;
-  const depth = height > 0 ? Math.min(100, Math.round((seen / height) * 100)) : 100;
+  pageHeight = Math.max(doc.scrollHeight, document.body?.scrollHeight ?? 0);
+  viewHeight = window.innerHeight;
+}
+
+function onResize(): void {
+  viewHeight = window.innerHeight;
+}
+
+/** Suivi des tailles ; renvoie la fonction d'arrêt. Sans ResizeObserver, measureScroll lit les tailles à chaque fois. */
+function watchSizes(): () => void {
+  if (typeof ResizeObserver !== 'function') return () => {};
+  const observer = new ResizeObserver(readSizes);
+  observer.observe(document.documentElement);
+  if (document.body) observer.observe(document.body);
+  sizeObserver = observer;
+  window.addEventListener('resize', onResize, { passive: true });
+  return () => {
+    observer.disconnect();
+    if (sizeObserver === observer) sizeObserver = null;
+    window.removeEventListener('resize', onResize);
+  };
+}
+
+/** `fresh` : relit les tailles (départ de la page, mesure initiale) ; sinon, tailles en mémoire si elles sont suivies. */
+function measureScroll(page: PageState, fresh = false): void {
+  if (fresh || !sizeObserver || pageHeight === 0) readSizes();
+  const seen = window.scrollY + viewHeight;
+  const depth = pageHeight > 0 ? Math.min(100, Math.round((seen / pageHeight) * 100)) : 100;
   if (depth > page.maxScroll) page.maxScroll = depth;
 }
 
@@ -297,7 +331,7 @@ function visibleSeconds(page: PageState): number {
 
 /** Durée et défilement de la page : joints à la page vue si elle n'est pas encore partie, sinon envoi « leave ». */
 function reportPage(state: TrackerState, page: PageState): void {
-  measureScroll(page);
+  measureScroll(page, true);
   const d = visibleSeconds(page);
   const s = page.maxScroll;
   if (page.sent && page.sent.d === d && page.sent.s === s) return;
@@ -350,7 +384,7 @@ function startPage(path: string, startedAt = Date.now()): void {
 
   /* Profondeur initiale (page plus courte que l'écran), mesurée une fois la page affichée. */
   whenIdle(() => {
-    if (tracker?.page === page) measureScroll(page);
+    if (tracker?.page === page) measureScroll(page, true);
   });
 }
 
@@ -428,14 +462,10 @@ function onSubmit(event: SubmitEvent): void {
   }
 }
 
-let scrollPending = false;
+/** Écouteur passif : un calcul sur scrollY et les tailles en mémoire, aucune lecture de mise en page. */
 function onScroll(): void {
-  if (scrollPending || !tracker?.page) return;
-  scrollPending = true;
-  requestAnimationFrame(() => {
-    scrollPending = false;
-    if (tracker?.page) measureScroll(tracker.page);
-  });
+  const page = tracker?.page;
+  if (page) measureScroll(page);
 }
 
 function onHide(): void {
@@ -529,7 +559,9 @@ export function Analytics() {
     document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('pagehide', onHide);
     window.addEventListener('scroll', onScroll, { passive: true });
+    const stopSizes = watchSizes();
     return () => {
+      stopSizes();
       document.removeEventListener('click', onTrackedClick, true);
       document.removeEventListener('focusin', onFocusIn, true);
       document.removeEventListener('submit', onSubmit, true);
