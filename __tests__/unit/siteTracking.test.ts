@@ -390,24 +390,24 @@ describe('buildVisitWrites : écritures MongoDB', () => {
   });
 });
 
-describe('périodes (heure de Casablanca)', () => {
+describe('périodes (heure du Maroc)', () => {
   it('jour calendaire et minuit locaux', () => {
-    /* Fin novembre, Casablanca est à UTC+1 : 23 h 30 UTC = 0 h 30 le lendemain. */
-    expect(dayKey(new Date('2026-11-26T23:30:00Z'))).toBe('2026-11-27');
-    expect(startOfDay('2026-11-27').toISOString()).toBe('2026-11-26T23:00:00.000Z');
+    /* Depuis le 20 septembre 2026, le Maroc est à UTC+0 toute l'année. */
+    expect(dayKey(new Date('2026-11-26T23:30:00Z'))).toBe('2026-11-26');
+    expect(startOfDay('2026-11-27').toISOString()).toBe('2026-11-27T00:00:00.000Z');
   });
 
   it('aujourd’hui, 7, 30 et 90 jours', () => {
-    const now = new Date('2026-11-26T10:15:00Z'); // 11 h 15 à Casablanca
+    const now = new Date('2026-11-26T10:15:00Z'); // 10 h 15 au Maroc
     const today = resolvePeriod('today', now);
     expect(today.granularity).toBe('hour');
-    expect(today.from.toISOString()).toBe('2026-11-25T23:00:00.000Z');
-    expect(today.buckets).toHaveLength(12);
-    expect(today.buckets.at(-1)).toBe('11');
+    expect(today.from.toISOString()).toBe('2026-11-26T00:00:00.000Z');
+    expect(today.buckets).toHaveLength(11);
+    expect(today.buckets.at(-1)).toBe('10');
 
     const week = resolvePeriod('7', now);
     expect(week.buckets).toEqual(['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26']);
-    expect(week.from.toISOString()).toBe('2026-11-19T23:00:00.000Z');
+    expect(week.from.toISOString()).toBe('2026-11-20T00:00:00.000Z');
     expect(week.to).toBe(now);
     expect(resolvePeriod('30', now).buckets).toHaveLength(30);
     expect(resolvePeriod('90', now).buckets[0]).toBe('2026-08-29');
@@ -417,7 +417,8 @@ describe('périodes (heure de Casablanca)', () => {
     expect(parsePeriod('30')).toBe('30');
     expect(parsePeriod('365')).toBe('7');
     expect(parsePeriod(undefined)).toBe('7');
-    expect(parseVisitFilter('ads')).toBe('ads');
+    expect(parseVisitFilter('wa')).toBe('wa');
+    expect(parseVisitFilter('ads')).toBe('all');
     expect(parseVisitFilter('toString')).toBe('all');
     expect(parseVisitFilter(['sub'])).toBe('sub');
     expect(parsePage('3')).toBe(3);
@@ -450,12 +451,17 @@ describe('pipeline d’agrégation', () => {
         'totals',
         'vehicleActions',
         'vehicleViews',
+        'heat',
+        'durations',
+        'depth',
+        'contactPages',
+        'contactDelays',
       ].sort(),
     );
     /* Aucune étape d'écriture. */
     expect(JSON.stringify(pipeline)).not.toMatch(/\$out|\$merge/);
     const series = JSON.stringify(facet.series);
-    expect(series).toContain('Africa/Casablanca');
+    expect(series).toContain('"timezone":"UTC"');
     expect(series).toContain('%Y-%m-%d');
     expect(JSON.stringify(buildStatsPipeline(resolvePeriod('today', new Date())).at(-1))).toContain('"%H"');
   });
@@ -463,9 +469,13 @@ describe('pipeline d’agrégation', () => {
   it('filtre de la liste des visites', () => {
     const period = { from: new Date('2026-11-20T00:00:00Z'), to: new Date('2026-11-26T00:00:00Z') };
     expect(visitsFilter(period, 'all')).toEqual({ at: { $gte: period.from, $lte: period.to } });
-    expect(visitsFilter(period, 'ads')).toMatchObject({ src: 'google_ads' });
     expect(visitsFilter(period, 'sub')).toMatchObject({ 'fl.sub': true });
+    expect(visitsFilter(period, 'wa')).toMatchObject({ 'fl.wa': true });
+    expect(visitsFilter(period, 'bounce')).toMatchObject({ pv: { $lte: 1 } });
     expect(visitsFilter(period, 'contact').$or).toHaveLength(3);
+    /* Le segment de la page s'applique aussi à la liste. */
+    expect(visitsFilter(period, 'all', 'ads')).toMatchObject({ src: 'google_ads' });
+    expect(visitsFilter(period, 'tel', 'etranger')).toMatchObject({ 'fl.tel': true, cc: { $type: 'string', $ne: 'MA' } });
   });
 });
 
@@ -525,9 +535,9 @@ describe('mise en forme des statistiques', () => {
       ],
     );
     expect(rows).toEqual([
-      { slug: 'dacia-duster', views: 30, visits: 20, clicks: 15, forms: 4, submissions: 1 },
-      { slug: 'audi-q3', views: 10, visits: 9, clicks: 0, forms: 0, submissions: 0 },
-      { slug: 'porsche-macan', views: 0, visits: 0, clicks: 2, forms: 0, submissions: 0 },
+      { slug: 'dacia-duster', label: 'Dacia Duster', views: 30, visits: 20, clicks: 15, whatsapp: 0, calls: 0, forms: 4, submissions: 1, requestRate: 5 },
+      { slug: 'audi-q3', label: 'Audi Q3', views: 10, visits: 9, clicks: 0, whatsapp: 0, calls: 0, forms: 0, submissions: 0, requestRate: 0 },
+      { slug: 'porsche-macan', label: 'Porsche Macan', views: 0, visits: 0, clicks: 2, whatsapp: 0, calls: 0, forms: 0, submissions: 0, requestRate: 0 },
     ]);
   });
 
@@ -580,6 +590,11 @@ describe('mise en forme des statistiques', () => {
       langs: [{ _id: 'fr', visits: 8, contacts: 3, subs: 1 }],
       browserLangs: [{ _id: 'ar', visits: 3, contacts: 1, subs: 0 }],
       series: [],
+      heat: [],
+      durations: [],
+      depth: [],
+      contactPages: [],
+      contactDelays: [],
     };
     const stats = shapeStats(raw, resolvePeriod('7', new Date('2026-11-26T10:00:00Z')));
     expect(stats.totals).toMatchObject({

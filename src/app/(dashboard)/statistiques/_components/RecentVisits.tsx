@@ -1,8 +1,8 @@
-import Link from 'next/link';
 import { ChevronDown } from 'lucide-react';
-import { STATS_TIMEZONE, VISIT_FILTERS, formatDuration, type VisitFilter, type VisitRow } from '@/lib/tracking/stats';
+import { STATS_TIMEZONE, VISIT_FILTERS, formatDuration, isLive, type VisitFilter, type VisitRow } from '@/lib/tracking/stats';
 import type { RecentVisits as RecentVisitsData } from '@/services/siteStatsService';
-import { ActionBadge, Muted, PillLink, fmtNumber } from './StatsUi';
+import { NavLink } from './StatsNav';
+import { ActionBadge, Muted, fmtNumber } from './StatsUi';
 
 const dateTime = new Intl.DateTimeFormat('fr-FR', {
   timeZone: STATS_TIMEZONE,
@@ -12,6 +12,8 @@ const dateTime = new Intl.DateTimeFormat('fr-FR', {
   minute: '2-digit',
 });
 const time = new Intl.DateTimeFormat('fr-FR', { timeZone: STATS_TIMEZONE, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+const GRID = '2xl:grid-cols-[110px_130px_minmax(0,1.1fr)_minmax(0,1fr)_90px_minmax(0,1.2fr)_60px_80px_minmax(0,1.3fr)_20px]';
 
 function Actions({ row }: { row: VisitRow }) {
   const { whatsapp, calls, formStarted, submitted } = row.actions;
@@ -70,6 +72,8 @@ function VisitDetail({ row }: { row: VisitRow }) {
           <dd className="text-cream-muted">{row.region || '—'}</dd>
           <dt className="text-cream-faint">Campagne</dt>
           <dd className="break-all text-cream-muted">{row.campaign || '—'}</dd>
+          <dt className="text-cream-faint">Dernière activité</dt>
+          <dd className="text-cream-muted">{row.last ? time.format(new Date(row.last)) : '—'}</dd>
         </dl>
       </div>
     </div>
@@ -80,10 +84,13 @@ export function RecentVisits({
   data,
   filter,
   hrefFor,
+  now,
 }: {
   data: RecentVisitsData;
   filter: VisitFilter;
   hrefFor: (params: { vf?: VisitFilter; vp?: number }) => string;
+  /** Instant du calcul, pour repérer les visites en cours. */
+  now: Date;
 }) {
   const { rows, total, page, pages, pageSize } = data;
   const first = total ? (page - 1) * pageSize + 1 : 0;
@@ -94,9 +101,9 @@ export function RecentVisits({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="Filtrer les visites" className="flex flex-wrap gap-2">
           {(Object.keys(VISIT_FILTERS) as VisitFilter[]).map((key) => (
-            <PillLink key={key} href={hrefFor({ vf: key, vp: 1 })} active={filter === key}>
+            <NavLink key={key} href={hrefFor({ vf: key, vp: 1 })} active={filter === key}>
               {VISIT_FILTERS[key]}
-            </PillLink>
+            </NavLink>
           ))}
         </nav>
         <p className="text-sm text-cream-muted">
@@ -110,7 +117,7 @@ export function RecentVisits({
         </p>
       ) : (
         <div className="space-y-2">
-          <div className="hidden grid-cols-[110px_130px_minmax(0,1.1fr)_minmax(0,1fr)_90px_minmax(0,1.2fr)_60px_80px_minmax(0,1.3fr)_20px] gap-3 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream-faint 2xl:grid">
+          <div className={`hidden gap-3 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-cream-faint 2xl:grid ${GRID}`}>
             <span>Date</span>
             <span>IP</span>
             <span>Lieu</span>
@@ -122,47 +129,60 @@ export function RecentVisits({
             <span>Actions</span>
             <span />
           </div>
-          {rows.map((row) => (
-            <details key={row.id} className="group rounded-2xl border border-white/8 bg-white/[0.025] open:border-gold/25">
-              <summary className="grid cursor-pointer list-none grid-cols-2 gap-x-3 gap-y-1.5 px-4 py-3 text-sm transition-colors hover:bg-white/[0.03] sm:grid-cols-4 2xl:grid-cols-[110px_130px_minmax(0,1.1fr)_minmax(0,1fr)_90px_minmax(0,1.2fr)_60px_80px_minmax(0,1.3fr)_20px] 2xl:items-center [&::-webkit-details-marker]:hidden">
-                <span className="tabular-nums text-cream">{dateTime.format(new Date(row.at))}</span>
-                <span className="truncate font-mono text-xs text-cream-muted" title={row.ip}>{row.ip}</span>
-                <span className="truncate text-cream" title={row.place}>{row.place}</span>
-                <span className="truncate text-cream" title={row.campaign ? `${row.source} · ${row.campaign}` : row.source}>{row.source}</span>
-                <span className="text-cream-muted">{row.device}</span>
-                <span className="truncate text-cream-muted" title={row.entry}>{row.entry}</span>
-                <span className="tabular-nums text-cream-muted 2xl:text-right">
-                  <span className="2xl:hidden">Pages : </span>{row.pageviews}
-                </span>
-                <span className="tabular-nums text-cream-muted 2xl:text-right">{formatDuration(row.duration)}</span>
-                <span className="col-span-2 sm:col-span-4 2xl:col-span-1"><Actions row={row} /></span>
-                <ChevronDown className="hidden h-4 w-4 text-cream-faint transition-transform group-open:rotate-180 2xl:block" aria-hidden />
-              </summary>
-              <VisitDetail row={row} />
-            </details>
-          ))}
+          {rows.map((row) => {
+            const live = isLive(row.last, now);
+            return (
+              <details key={row.id} className="group rounded-2xl border border-white/8 bg-white/[0.025] open:border-gold/25">
+                <summary
+                  className={`grid cursor-pointer list-none grid-cols-2 gap-x-3 gap-y-1.5 px-4 py-3 text-sm transition-colors hover:bg-white/[0.03] sm:grid-cols-4 2xl:items-center ${GRID} [&::-webkit-details-marker]:hidden`}
+                >
+                  <span className="flex items-center gap-1.5 tabular-nums text-cream">
+                    {live && (
+                      <span className="relative flex h-2 w-2 shrink-0" title="Visite en cours">
+                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                        <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                        <span className="sr-only">En cours</span>
+                      </span>
+                    )}
+                    {dateTime.format(new Date(row.at))}
+                  </span>
+                  <span className="truncate font-mono text-xs text-cream-muted" title={row.ip}>
+                    {row.ip}
+                  </span>
+                  <span className="truncate text-cream" title={row.place}>
+                    {row.place}
+                  </span>
+                  <span className="truncate text-cream" title={row.campaign ? `${row.source} · ${row.campaign}` : row.source}>
+                    {row.source}
+                  </span>
+                  <span className="text-cream-muted">{row.device}</span>
+                  <span className="truncate text-cream-muted" title={row.entry}>
+                    {row.entry}
+                  </span>
+                  <span className="tabular-nums text-cream-muted 2xl:text-right">
+                    <span className="2xl:hidden">Pages : </span>
+                    {row.pageviews}
+                  </span>
+                  <span className="tabular-nums text-cream-muted 2xl:text-right">{formatDuration(row.duration)}</span>
+                  <span className="col-span-2 sm:col-span-4 2xl:col-span-1">
+                    <Actions row={row} />
+                  </span>
+                  <ChevronDown className="hidden h-4 w-4 text-cream-faint transition-transform group-open:rotate-180 2xl:block" aria-hidden />
+                </summary>
+                <VisitDetail row={row} />
+              </details>
+            );
+          })}
         </div>
       )}
 
       {pages > 1 && (
         <nav aria-label="Pages de la liste des visites" className="flex items-center justify-between gap-3 pt-1 text-sm">
-          {page > 1 ? (
-            <Link href={hrefFor({ vf: filter, vp: page - 1 })} prefetch={false} scroll={false} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-cream-muted hover:border-gold/20 hover:text-cream">
-              ← Précédentes
-            </Link>
-          ) : (
-            <span />
-          )}
+          {page > 1 ? <NavLink href={hrefFor({ vf: filter, vp: page - 1 })}>← Précédentes</NavLink> : <span />}
           <span className="text-cream-muted">
             Page {page} sur {pages}
           </span>
-          {page < pages ? (
-            <Link href={hrefFor({ vf: filter, vp: page + 1 })} prefetch={false} scroll={false} className="rounded-full border border-white/10 bg-white/5 px-4 py-2 text-cream-muted hover:border-gold/20 hover:text-cream">
-              Suivantes →
-            </Link>
-          ) : (
-            <span />
-          )}
+          {page < pages ? <NavLink href={hrefFor({ vf: filter, vp: page + 1 })}>Suivantes →</NavLink> : <span />}
         </nav>
       )}
     </div>
